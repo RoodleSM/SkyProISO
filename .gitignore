@@ -1,0 +1,12 @@
+/binary/
+/chroot/
+/cache/
+/config/binary/
+/config/chroot/
+/config/common/
+/config/source/
+*.hybrid.iso
+*.iso
+*.md5sum
+*.packages
+*.buildlog

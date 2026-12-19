@@ -1,0 +1,79 @@
+window.skypro-desktop,
+window.skypro-dock,
+window.skypro-launcher {
+  background: transparent;
+}
+
+.desktop-shortcut {
+  color: #f5f7fb;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  min-width: 118px;
+  min-height: 104px;
+  padding: 10px 8px;
+}
+
+.desktop-shortcut:hover,
+.desktop-shortcut:focus-visible {
+  background: rgba(18, 42, 77, 0.78);
+  border-color: rgba(40, 143, 255, 0.62);
+}
+
+.desktop-shortcut image { color: #087cff; }
+.desktop-shortcut label { text-shadow: 0 1px 4px #000; }
+.brand-mark { padding: 24px; }
+.dock-bar {
+  background: rgba(5, 7, 12, 0.94);
+  border-top: 1px solid #30394a;
+  padding: 6px 12px;
+}
+.dock-button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 5px;
+  border-radius: 9px;
+  background: transparent;
+  border: 1px solid transparent;
+}
+.dock-button:hover,
+.dock-button:checked {
+  background: #111d30;
+  border-color: #164f91;
+}
+.dock-button image { color: #1688ff; }
+.dock-wordmark {
+  color: #f5f7fb;
+  font-size: 14px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+.status-text { color: #e7ecf4; font-size: 12px; }
+.clock-text { color: #f5f7fb; font-size: 14px; font-weight: 600; }
+.launcher-shade { background: rgba(2, 4, 9, 0.88); }
+.launcher-card {
+  background: #0c111c;
+  border: 1px solid #26364d;
+  border-radius: 20px;
+  padding: 26px;
+}
+.launcher-title { color: #f4f7fb; font-size: 26px; font-weight: 700; }
+.launcher-subtitle { color: #94a3b8; font-size: 13px; }
+.app-card {
+  background: #111a29;
+  border: 1px solid #25354b;
+  border-radius: 12px;
+  min-width: 118px;
+  min-height: 100px;
+  padding: 12px;
+}
+.app-card:hover { background: #142a45; border-color: #087cff; }
+.app-card image { color: #087cff; }
+.app-card label { color: #e7edf6; }
+.settings-window, .files-window {
+  background: #0b101a;
+  color: #eaf0f8;
+}
+.settings-panel, .file-row { background: #111a29; border-radius: 10px; padding: 12px; }
+.accent-button { min-width: 88px; min-height: 42px; }

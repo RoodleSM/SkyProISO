@@ -1,0 +1,63 @@
+name: Build SKYPRO ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - codex/skypro-iso-build
+    paths:
+      - "auto/**"
+      - "config/**"
+      - ".github/workflows/build-iso.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Debian 13 live ISO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out SKYPRO
+        uses: actions/checkout@v4
+
+      - name: Install live-build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            live-build debootstrap squashfs-tools xorriso \
+            grub-pc-bin grub-efi-amd64-bin mtools dosfstools \
+            isolinux syslinux-common
+
+      - name: Prepare ISOLINUX boot files
+        run: |
+          sudo install -d /root/isolinux
+          sudo install -m 0644 /usr/lib/ISOLINUX/isolinux.bin /root/isolinux/isolinux.bin
+          sudo install -m 0644 /usr/lib/syslinux/modules/bios/vesamenu.c32 /root/isolinux/vesamenu.c32
+
+      - name: Fix Debian Contents index paths in live-build
+        run: |
+          grep -RIlF 'Contents-${LB_ARCHITECTURES}.gz' /usr/lib/live/build | while IFS= read -r script; do
+            sudo sed -i \
+              -e 's|/dists/${LB_DISTRIBUTION}/Contents-|/dists/${LB_DISTRIBUTION}/main/Contents-|g' \
+              -e 's|/dists/${LB_PARENT_DISTRIBUTION}/Contents-|/dists/${LB_PARENT_DISTRIBUTION}/main/Contents-|g' \
+              "$script"
+          done
+          grep -R -n 'dists/.*Contents-' /usr/lib/live/build || true
+
+      - name: Build bootable live image
+        run: |
+          chmod +x auto/config auto/build auto/clean \
+            config/hooks/normal/010-skypro-session.hook.chroot
+          sudo ./auto/config
+          sudo ./auto/build
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SKYPRO-ISO-amd64
+          path: "*.iso"
+          if-no-files-found: error
+          retention-days: 90

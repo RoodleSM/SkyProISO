@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=SKYPRO
+Comment=Interface própria da SKYPRO
+Exec=skypro-session
+Type=Application
+DesktopNames=SKYPRO
