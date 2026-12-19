@@ -28,7 +28,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             live-build debootstrap squashfs-tools xorriso \
-            grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+            grub-pc-bin grub-efi-amd64-bin mtools dosfstools \
+            isolinux syslinux-common
+
+      - name: Prepare ISOLINUX boot files
+        run: |
+          sudo install -d /root/isolinux
+          sudo install -m 0644 /usr/lib/ISOLINUX/isolinux.bin /root/isolinux/isolinux.bin
+          sudo install -m 0644 /usr/lib/syslinux/modules/bios/vesamenu.c32 /root/isolinux/vesamenu.c32
 
       - name: Fix Debian Contents index paths in live-build
         run: |
