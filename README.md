@@ -22,8 +22,9 @@ KDE.
 ### Pelo GitHub Actions
 
 O workflow `Build SKYPRO ISO` compila a imagem e publica um artefato chamado
-`SKYPRO-ISO-amd64`. Para baixar, abra a execução concluída na aba **Actions**
-do repositório e selecione o artefato. Ele fica disponível por 90 dias.
+`SKYPRO-ISO-amd64` em um ambiente Debian 13 com o `live-build` da própria
+versão. Para baixar, abra a execução concluída na aba **Actions** do repositório
+e selecione o artefato. Ele fica disponível por 90 dias.
 
 ### Em Debian 13
 
@@ -33,7 +34,7 @@ Debian 13. Este diretório não gera a ISO diretamente no Windows.
 ```sh
 sudo apt update
 sudo apt install live-build debootstrap squashfs-tools xorriso grub-pc-bin \
-  grub-efi-amd64-bin mtools dosfstools
+  grub-efi-amd64-bin mtools dosfstools isolinux syslinux-common syslinux-utils
 chmod +x auto/config auto/build auto/clean \
   config/hooks/normal/010-skypro-session.hook.chroot
 sudo ./auto/config

@@ -6,7 +6,7 @@ lb config noauto \
   --distribution trixie \
   --architectures amd64 \
   --archive-areas "main contrib non-free-firmware" \
-  --security false \
+  --security true \
   --initsystem systemd \
   --binary-images iso-hybrid \
   --debian-installer false \
