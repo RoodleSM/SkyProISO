@@ -7,6 +7,7 @@ lb config noauto \
   --architectures amd64 \
   --archive-areas "main contrib non-free-firmware" \
   --security false \
+  --initsystem systemd \
   --binary-images iso-hybrid \
   --debian-installer live \
   --iso-application "SKYPRO Linux" \
