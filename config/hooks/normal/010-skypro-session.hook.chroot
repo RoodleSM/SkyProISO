@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+systemctl --root=/ enable greetd.service
+systemctl --root=/ enable NetworkManager.service
+chmod 0755 /etc/skel/.config/labwc/autostart
+chmod 0755 /usr/local/bin/skypro-session
+chmod 0755 /usr/local/bin/skypro-shell

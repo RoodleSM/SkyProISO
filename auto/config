@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+lb config noauto \
+  --mode debian \
+  --distribution trixie \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free-firmware" \
+  --binary-images iso-hybrid \
+  --debian-installer live \
+  --iso-application "SKYPRO Linux" \
+  --iso-publisher "SKYPRO" \
+  --iso-volume "SKYPRO_LIVE" \
+  --bootappend-live "boot=live components locales=pt_BR.UTF-8 keyboard-layouts=br"

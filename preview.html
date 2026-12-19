@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKYPRO — prévia da interface</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: #030408; color: #f5f7fb; font-family: "Segoe UI", sans-serif; }
+    body { display: grid; place-items: center; }
+    .screen {
+      width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; position: relative; overflow: hidden;
+      background: #030408 url("config/includes.chroot/usr/share/skypro/wallpaper.svg") center / cover no-repeat;
+      box-shadow: 0 18px 90px #000b;
+    }
+    .desktop-icons { position: absolute; z-index: 1; left: 10px; top: 12px; bottom: 72px; display: flex; flex-direction: column; gap: 8px; }
+    .desktop-icon { width: 138px; min-height: 94px; display: flex; flex-direction: column; gap: 7px; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 12px; font-size: clamp(11px, 1.08vw, 16px); text-align: center; text-shadow: 0 1px 4px #000; }
+    .desktop-icon:hover { background: #122a4dc7; border-color: #288fff9e; }
+    svg { width: 36px; height: 36px; fill: none; stroke: #1688ff; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 3px #0009); }
+    .logo { position: absolute; left: 50%; top: 47%; width: min(47%, 620px); transform: translate(-50%, -50%); }
+    .dock { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: #05070cf2; border-top: 1px solid #30394a; }
+    .dock .divider { width: 1px; height: 42px; margin: 0 4px; background: #495160; }
+    .dock-button { width: 50px; height: 50px; padding: 8px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 9px; background: transparent; cursor: pointer; }
+    .dock-button:hover { background: #111d30; border-color: #164f91; }
+    .dock-button svg { width: 30px; height: 30px; }
+    .menu-button { font-weight: 900; font-style: italic; font-size: 25px; color: #f5f7fb; border-color: #3a4658; background: linear-gradient(135deg,#141a24,#05070c); }
+    .spacer { flex: 1; }
+    .status { min-width: 26px; text-align: center; color: #f3f5f9; font-size: 17px; }
+    .status svg { width: 23px; height: 23px; stroke: #e7ecf4; }
+    .clock { min-width: 82px; margin: 0 4px; text-align: center; line-height: 1.2; }
+    .clock strong { display: block; font-size: clamp(12px, 1.1vw, 17px); font-weight: 600; }
+    .clock span { font-size: clamp(10px, .9vw, 13px); color: #d6dce6; }
+    .launcher { display: none; position: absolute; z-index: 2; inset: 0 0 72px; align-items: center; justify-content: center; background: #020409df; backdrop-filter: blur(5px); }
+    .launcher.open { display: flex; }
+    .launcher-card { width: min(680px, 86%); padding: 28px; border: 1px solid #26364d; border-radius: 20px; background: #0c111c; box-shadow: 0 20px 80px #0009; }
+    .launcher h1 { margin: 0 0 5px; font-size: 28px; }
+    .launcher p { margin: 0 0 18px; color: #94a3b8; font-size: 14px; }
+    .launcher input { width: 100%; height: 42px; padding: 0 13px; border: 1px solid #31415a; border-radius: 9px; background: #080c14; color: white; outline: none; }
+    .launcher input:focus { border-color: #087cff; }
+    .apps { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 16px; }
+    .app { min-height: 88px; display: grid; place-items: center; align-content: center; gap: 8px; border: 1px solid #25354b; border-radius: 12px; background: #111a29; color: #e7edf6; font-size: 13px; }
+    .app svg { width: 27px; height: 27px; }
+    @media (max-width: 760px) {
+      .desktop-icons { gap: 0; left: 4px; top: 5px; }
+      .desktop-icon { width: 90px; min-height: 72px; }
+      .desktop-icon svg { width: 28px; height: 28px; }
+      .dock { gap: 3px; padding: 4px; height: 58px; }
+      .dock-button { width: 38px; height: 42px; }
+      .dock-button svg { width: 24px; height: 24px; }
+      .status:nth-of-type(2), .status:nth-of-type(3) { display: none; }
+      .clock { min-width: 63px; }
+      .apps { grid-template-columns: repeat(3,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" aria-label="Prévia da área de trabalho SKYPRO">
+    <svg aria-hidden="true" style="display:none">
+      <symbol id="computer" viewBox="0 0 36 36"><rect x="3" y="4" width="30" height="21" rx="3"/><path d="M14 25v5m8-5v5m-12 2h16"/><path d="M7 8h22"/></symbol>
+      <symbol id="home" viewBox="0 0 36 36"><path d="m3 16 15-12 15 12"/><path d="M7 14v17h22V14M14 31v-9h8v9"/><path d="m26 8 4 3"/></symbol>
+      <symbol id="trash" viewBox="0 0 36 36"><path d="M7 10h22l-2 22H9L7 10Zm-2-5h26M14 5V3h8v2M15 15v12m6-12v12"/></symbol>
+      <symbol id="web" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14"/><path d="M4 18h28M18 4c5 5 6 22 0 28M18 4c-5 5-6 22 0 28"/></symbol>
+      <symbol id="store" viewBox="0 0 36 36"><path d="M7 13h22l2 19H5l2-19Zm5 0V9a6 6 0 0 1 12 0v4M13 20v1m10-1v1"/><path d="M15 25h6"/></symbol>
+      <symbol id="games" viewBox="0 0 36 36"><path d="M9 12h18a6 6 0 0 1 5 9l-3 6a3 3 0 0 1-5 1l-4-4h-4l-4 4a3 3 0 0 1-5-1l-3-6a6 6 0 0 1 5-9Z"/><path d="M11 18h6m-3-3v6m9-4h.1m4 3h.1"/></symbol>
+      <symbol id="settings" viewBox="0 0 36 36"><path d="m15 3 6 0 1 4 4 2 4-1 3 5-3 3v4l3 3-3 5-4-1-4 2-1 4h-6l-1-4-4-2-4 1-3-5 3-3v-4l-3-3 3-5 4 1 4-2 1-4Z"/><circle cx="18" cy="18" r="5"/></symbol>
+      <symbol id="folder" viewBox="0 0 36 36"><path d="M3 9h12l3 4h15v17H3V9Z"/><path d="M3 14h30"/></symbol>
+      <symbol id="wifi" viewBox="0 0 36 36"><path d="M3 13a23 23 0 0 1 30 0M8 19a16 16 0 0 1 20 0m-15 6a8 8 0 0 1 10 0m-5 6h.1"/></symbol>
+      <symbol id="sound" viewBox="0 0 36 36"><path d="M4 14h7l9-7v22l-9-7H4zM25 13a8 8 0 0 1 0 10m4-14a14 14 0 0 1 0 18"/></symbol>
+      <symbol id="battery" viewBox="0 0 36 36"><rect x="3" y="9" width="27" height="18" rx="3"/><path d="M30 15h3v6h-3M7 13h16v10H7z"/></symbol>
+      <symbol id="power" viewBox="0 0 36 36"><path d="M18 3v14m-8-9a13 13 0 1 0 16 0"/></symbol>
+    </svg>
+    <div class="desktop-icons">
+      <div class="desktop-icon"><svg><use href="#computer"/></svg><span>Meu Computador</span></div>
+      <div class="desktop-icon"><svg><use href="#home"/></svg><span>Pasta pessoal</span></div>
+      <div class="desktop-icon"><svg><use href="#trash"/></svg><span>Lixeira</span></div>
+      <div class="desktop-icon"><svg><use href="#web"/></svg><span>Navegador Web</span></div>
+      <div class="desktop-icon"><svg><use href="#store"/></svg><span>Loja</span></div>
+      <div class="desktop-icon"><svg><use href="#games"/></svg><span>Jogos</span></div>
+      <div class="desktop-icon"><svg><use href="#settings"/></svg><span>Configurações</span></div>
+    </div>
+    <img class="logo" src="config/includes.chroot/usr/share/skypro/logo.svg" alt="SKYPRO">
+    <section id="launcher" class="launcher" aria-label="Lançador de aplicativos">
+      <div class="launcher-card">
+        <h1>Aplicativos</h1><p>Seu espaço SKYPRO</p>
+        <input id="search" type="search" placeholder="Buscar aplicativos…">
+        <div class="apps" id="apps">
+          <div class="app" data-name="navegador web firefox"><svg><use href="#web"/></svg><span>Navegador Web</span></div>
+          <div class="app" data-name="arquivos pasta pessoal"><svg><use href="#folder"/></svg><span>Arquivos</span></div>
+          <div class="app" data-name="loja software"><svg><use href="#store"/></svg><span>Loja</span></div>
+          <div class="app" data-name="jogos"><svg><use href="#games"/></svg><span>Jogos</span></div>
+          <div class="app" data-name="configurações"><svg><use href="#settings"/></svg><span>Configurações</span></div>
+          <div class="app" data-name="terminal"><svg><use href="#computer"/></svg><span>Terminal</span></div>
+        </div>
+      </div>
+    </section>
+    <footer class="dock">
+      <button class="dock-button menu-button" id="menu" aria-label="Aplicativos">S</button>
+      <div class="divider"></div>
+      <button class="dock-button" aria-label="Arquivos"><svg><use href="#folder"/></svg></button>
+      <button class="dock-button" aria-label="Navegador"><svg><use href="#web"/></svg></button>
+      <button class="dock-button" aria-label="Loja"><svg><use href="#store"/></svg></button>
+      <button class="dock-button" aria-label="Jogos"><svg><use href="#games"/></svg></button>
+      <button class="dock-button" aria-label="Configurações"><svg><use href="#settings"/></svg></button>
+      <div class="divider"></div><div class="spacer"></div>
+      <div class="status" title="Rede"><svg><use href="#wifi"/></svg></div>
+      <div class="status" title="Áudio"><svg><use href="#sound"/></svg></div>
+      <div class="status" title="Energia"><svg><use href="#battery"/></svg></div>
+      <div class="divider"></div>
+      <div class="clock"><strong id="time">11:24</strong><span id="date">19/12/2026</span></div>
+      <button class="dock-button" aria-label="Energia"><svg><use href="#power"/></svg></button>
+    </footer>
+  </main>
+  <script>
+    const launcher = document.getElementById('launcher');
+    const search = document.getElementById('search');
+    document.getElementById('menu').addEventListener('click', () => {
+      launcher.classList.toggle('open');
+      if (launcher.classList.contains('open')) search.focus();
+    });
+    launcher.addEventListener('click', event => { if (event.target === launcher) launcher.classList.remove('open'); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') launcher.classList.remove('open'); });
+    search.addEventListener('input', () => {
+      const query = search.value.toLocaleLowerCase('pt-BR');
+      document.querySelectorAll('.app').forEach(app => app.hidden = !app.dataset.name.includes(query));
+    });
+    const updateClock = () => {
+      const now = new Date();
+      document.getElementById('time').textContent = now.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+      document.getElementById('date').textContent = now.toLocaleDateString('pt-BR');
+    };
+    updateClock(); setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>

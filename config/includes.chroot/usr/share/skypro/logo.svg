@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230">
+  <path d="M179 76C243 12 407 5 483 36c36 14 43 39 15 65" fill="none" stroke="#087cff" stroke-width="19" stroke-linecap="round"/>
+  <path d="M448 155c-72 69-239 84-314 46-34-17-34-40-7-64" fill="none" stroke="#087cff" stroke-width="18" stroke-linecap="round"/>
+  <text x="28" y="148" fill="#f4f6fa" font-family="DejaVu Sans, sans-serif" font-size="106" font-style="italic" font-weight="900" letter-spacing="-9">SKY</text>
+  <text x="318" y="148" fill="#087cff" font-family="DejaVu Sans, sans-serif" font-size="106" font-style="italic" font-weight="900" letter-spacing="-9">PRO</text>
+</svg>

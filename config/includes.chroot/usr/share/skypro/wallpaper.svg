@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 945">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#05070c"/>
+      <stop offset=".48" stop-color="#020307"/>
+      <stop offset="1" stop-color="#090b13"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#0c1019"/>
+      <stop offset=".52" stop-color="#191e2a"/>
+      <stop offset="1" stop-color="#0c1019"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#006bff"/>
+      <stop offset=".5" stop-color="#13a0ff"/>
+      <stop offset="1" stop-color="#0059ed"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#006bff" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#006bff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1680" height="945" fill="url(#base)"/>
+  <path d="M-100 945 680-18h137L36 945Z" fill="#121722"/>
+  <path d="M48 945 829-18h91L139 945Z" fill="url(#steel)" opacity=".8"/>
+  <path d="M650 945 1430-18h142L792 945Z" fill="#111620" opacity=".84"/>
+  <path d="M822 945 1602-18h112L934 945Z" fill="url(#steel)" opacity=".72"/>
+  <path d="M-18 817 657 0" fill="none" stroke="url(#glow)" stroke-width="20"/>
+  <path d="M-18 805 646 0" fill="none" stroke="url(#blue)" stroke-width="3"/>
+  <path d="M1162 945 1680 411" fill="none" stroke="url(#glow)" stroke-width="24"/>
+  <path d="M1163 945 1680 413" fill="none" stroke="url(#blue)" stroke-width="3"/>
+  <path d="M1471 0 1680 0 1680 203Z" fill="#080b12" opacity=".6"/>
+</svg>

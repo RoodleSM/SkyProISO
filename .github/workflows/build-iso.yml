@@ -1,0 +1,46 @@
+name: Build SKYPRO ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - codex/skypro-iso-build
+    paths:
+      - "auto/**"
+      - "config/**"
+      - ".github/workflows/build-iso.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Debian 13 live ISO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out SKYPRO
+        uses: actions/checkout@v4
+
+      - name: Install live-build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            live-build debootstrap squashfs-tools xorriso \
+            grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+
+      - name: Build installable live image
+        run: |
+          chmod +x auto/config auto/build auto/clean \
+            config/hooks/normal/010-skypro-session.hook.chroot
+          sudo ./auto/config
+          sudo ./auto/build
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SKYPRO-ISO-amd64
+          path: "*.iso"
+          if-no-files-found: error
+          retention-days: 90

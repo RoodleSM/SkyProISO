@@ -1,0 +1,539 @@
+#!/usr/bin/python3
+import datetime
+import glob
+import json
+import pathlib
+import subprocess
+import sys
+import webbrowser
+from ctypes import CDLL
+from ctypes.util import find_library
+
+layer_shell_library = find_library("gtk4-layer-shell")
+if layer_shell_library:
+    CDLL(layer_shell_library)
+
+import gi
+gi.require_version("Gtk", "4.0")
+gi.require_version("Gtk4LayerShell", "1.0")
+from gi.repository import Gdk, Gio, GLib, Gtk, Gtk4LayerShell
+from gi.repository import Pango
+
+
+ACCENT = "#087cff"
+ACCENTS = {"Azul SKYPRO": "#087cff", "Ciano": "#00b8d9", "Violeta": "#795cff"}
+CSS_PATH = "/usr/share/skypro/shell.css"
+LOGO_PATH = "/usr/share/skypro/logo.svg"
+WALLPAPER_PATH = "/usr/share/skypro/wallpaper.svg"
+HOME = pathlib.Path.home()
+SETTINGS_PATH = HOME / ".config/skypro/settings.json"
+
+
+class SkyproShell(Gtk.Application):
+    def __init__(self):
+        super().__init__(application_id="org.skypro.Shell", flags=Gio.ApplicationFlags.NON_UNIQUE)
+        self.css_provider = Gtk.CssProvider()
+        self.launcher = None
+        self.windows = []
+        self.open_launcher_on_activate = "--launcher" in sys.argv
+        self.load_settings()
+        self.applications = [app for app in Gio.AppInfo.get_all() if app.should_show()]
+        self.applications.sort(key=lambda app: (app.get_display_name() or "").casefold())
+
+    def load_settings(self):
+        global ACCENT
+        try:
+            saved = json.loads(SETTINGS_PATH.read_text(encoding="utf-8"))
+            if saved.get("accent") in ACCENTS.values():
+                ACCENT = saved["accent"]
+        except (OSError, ValueError, AttributeError):
+            pass
+
+    def do_activate(self):
+        self.apply_css()
+        self.create_desktop()
+        self.create_dock()
+        if self.open_launcher_on_activate:
+            self.show_launcher()
+        GLib.timeout_add_seconds(1, self.refresh_status)
+
+    def apply_css(self):
+        try:
+            css = pathlib.Path(CSS_PATH).read_text(encoding="utf-8")
+        except OSError:
+            css = ""
+        css = css.replace("#087cff", ACCENT)
+        self.css_provider.load_from_data(css.encode("utf-8"))
+        display = Gdk.Display.get_default()
+        Gtk.StyleContext.add_provider_for_display(
+            display, self.css_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        )
+
+    def layer_window(self, namespace, layer, anchors, exclusive_zone=0):
+        window = Gtk.Window()
+        window.set_decorated(False)
+        window.add_css_class(namespace)
+        Gtk4LayerShell.init_for_window(window)
+        Gtk4LayerShell.set_namespace(window, namespace)
+        Gtk4LayerShell.set_layer(window, layer)
+        for edge in (Gtk4LayerShell.Edge.TOP, Gtk4LayerShell.Edge.BOTTOM,
+                     Gtk4LayerShell.Edge.LEFT, Gtk4LayerShell.Edge.RIGHT):
+            Gtk4LayerShell.set_anchor(window, edge, edge in anchors)
+        Gtk4LayerShell.set_exclusive_zone(window, exclusive_zone)
+        return window
+
+    def icon_button(self, icon_name, label, callback, css_class="dock-button", size=28):
+        button = Gtk.Button()
+        button.set_tooltip_text(label)
+        button.add_css_class(css_class)
+        image = Gtk.Image.new_from_icon_name(icon_name)
+        image.set_pixel_size(size)
+        button.set_child(image)
+        button.connect("clicked", lambda *_: callback())
+        return button
+
+    def create_desktop(self):
+        window = self.layer_window(
+            "skypro-desktop", Gtk4LayerShell.Layer.BACKGROUND,
+            {Gtk4LayerShell.Edge.TOP, Gtk4LayerShell.Edge.BOTTOM,
+             Gtk4LayerShell.Edge.LEFT, Gtk4LayerShell.Edge.RIGHT}, -1
+        )
+        overlay = Gtk.Overlay()
+        wallpaper = Gtk.Picture.new_for_filename(WALLPAPER_PATH)
+        wallpaper.set_content_fit(Gtk.ContentFit.COVER)
+        wallpaper.set_can_shrink(True)
+        overlay.set_child(wallpaper)
+
+        brand = Gtk.Picture.new_for_filename(LOGO_PATH)
+        brand.set_content_fit(Gtk.ContentFit.CONTAIN)
+        brand.set_size_request(540, 220)
+        brand.add_css_class("brand-mark")
+        overlay.add_overlay(brand)
+        overlay.set_measure_overlay(brand, False)
+        brand.set_halign(Gtk.Align.CENTER)
+        brand.set_valign(Gtk.Align.CENTER)
+
+        shortcuts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        shortcuts.set_margin_top(18)
+        shortcuts.set_margin_start(10)
+        shortcuts.set_halign(Gtk.Align.START)
+        shortcuts.set_valign(Gtk.Align.START)
+        items = [
+            ("computer-symbolic", "Meu Computador", lambda: self.open_files(pathlib.Path("/"))),
+            ("user-home-symbolic", "Pasta pessoal", lambda: self.open_files(HOME)),
+            ("user-trash-symbolic", "Lixeira", self.open_trash),
+            ("web-browser-symbolic", "Navegador Web", self.open_browser),
+            ("system-software-install-symbolic", "Loja", self.open_store),
+            ("applications-games-symbolic", "Jogos", self.open_games),
+            ("preferences-system-symbolic", "Configurações", self.open_settings),
+        ]
+        for icon, label, action in items:
+            button = Gtk.Button()
+            button.add_css_class("desktop-shortcut")
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+            content.set_halign(Gtk.Align.CENTER)
+            image = Gtk.Image.new_from_icon_name(icon)
+            image.set_pixel_size(40)
+            text = Gtk.Label(label=label)
+            text.set_ellipsize(Pango.EllipsizeMode.END)
+            content.append(image)
+            content.append(text)
+            button.set_child(content)
+            button.connect("clicked", lambda _button, fn=action: fn())
+            shortcuts.append(button)
+        overlay.add_overlay(shortcuts)
+        overlay.set_measure_overlay(shortcuts, False)
+        window.set_child(overlay)
+        window.present()
+        self.windows.append(window)
+
+    def create_dock(self):
+        dock = self.layer_window(
+            "skypro-dock", Gtk4LayerShell.Layer.TOP,
+            {Gtk4LayerShell.Edge.LEFT, Gtk4LayerShell.Edge.RIGHT,
+             Gtk4LayerShell.Edge.BOTTOM}, 68
+        )
+        bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        bar.add_css_class("dock-bar")
+        bar.set_valign(Gtk.Align.END)
+        bar.set_size_request(-1, 68)
+
+        menu = Gtk.Button(label="S")
+        menu.set_tooltip_text("Abrir aplicativos")
+        menu.add_css_class("dock-button")
+        menu.add_css_class("dock-wordmark")
+        menu.connect("clicked", lambda *_: self.show_launcher())
+        bar.append(menu)
+        bar.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
+
+        for icon, label, action in [
+            ("folder-symbolic", "Arquivos", lambda: self.open_files(HOME)),
+            ("web-browser-symbolic", "Navegador", self.open_browser),
+            ("system-software-install-symbolic", "Loja", self.open_store),
+            ("applications-games-symbolic", "Jogos", self.open_games),
+            ("preferences-system-symbolic", "Configurações", self.open_settings),
+        ]:
+            bar.append(self.icon_button(icon, label, action))
+
+        spacer = Gtk.Box()
+        spacer.set_hexpand(True)
+        bar.append(spacer)
+        self.wifi_status = Gtk.Label(label="◉")
+        self.wifi_status.add_css_class("status-text")
+        self.volume_status = Gtk.Label(label="◖))")
+        self.volume_status.add_css_class("status-text")
+        self.battery_status = Gtk.Label(label="AC")
+        self.battery_status.add_css_class("status-text")
+        for widget in (self.wifi_status, self.volume_status, self.battery_status):
+            bar.append(widget)
+        bar.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
+
+        clock_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+        clock_box.set_margin_start(4)
+        clock_box.set_margin_end(8)
+        self.clock_time = Gtk.Label()
+        self.clock_time.add_css_class("clock-text")
+        self.clock_date = Gtk.Label()
+        self.clock_date.add_css_class("status-text")
+        clock_box.append(self.clock_time)
+        clock_box.append(self.clock_date)
+        bar.append(clock_box)
+
+        power = self.icon_button("system-shutdown-symbolic", "Desligar ou reiniciar", self.show_power_menu)
+        bar.append(power)
+        dock.set_child(bar)
+        dock.present()
+        self.windows.append(dock)
+        self.refresh_status()
+
+    def refresh_status(self):
+        now = datetime.datetime.now()
+        if hasattr(self, "clock_time"):
+            self.clock_time.set_text(now.strftime("%H:%M"))
+            self.clock_date.set_text(now.strftime("%d/%m/%Y"))
+        if hasattr(self, "wifi_status"):
+            self.wifi_status.set_text(self.wifi_state())
+            self.volume_status.set_text(self.volume_state())
+            self.battery_status.set_text(self.battery_state())
+        return GLib.SOURCE_CONTINUE
+
+    @staticmethod
+    def wifi_state():
+        try:
+            output = subprocess.check_output(
+                ["nmcli", "-t", "-f", "TYPE,STATE", "device"],
+                text=True, timeout=1, stderr=subprocess.DEVNULL
+            )
+            return "◉" if any(line.startswith("wifi:connected") for line in output.splitlines()) else "○"
+        except (OSError, subprocess.SubprocessError):
+            return "○"
+
+    @staticmethod
+    def volume_state():
+        try:
+            output = subprocess.check_output(
+                ["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"],
+                text=True, timeout=1, stderr=subprocess.DEVNULL
+            )
+            return "◖×" if "MUTED" in output else "◖))"
+        except (OSError, subprocess.SubprocessError):
+            return "◖))"
+
+    @staticmethod
+    def battery_state():
+        for path in glob.glob("/sys/class/power_supply/BAT*/capacity"):
+            try:
+                return pathlib.Path(path).read_text(encoding="ascii").strip() + "%"
+            except OSError:
+                continue
+        return "AC"
+
+    def show_launcher(self):
+        if self.launcher is not None:
+            self.launcher.present()
+            return
+        window = self.layer_window(
+            "skypro-launcher", Gtk4LayerShell.Layer.OVERLAY,
+            {Gtk4LayerShell.Edge.TOP, Gtk4LayerShell.Edge.BOTTOM,
+             Gtk4LayerShell.Edge.LEFT, Gtk4LayerShell.Edge.RIGHT}, -1
+        )
+        Gtk4LayerShell.set_keyboard_mode(window, Gtk4LayerShell.KeyboardMode.EXCLUSIVE)
+        shade = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        shade.add_css_class("launcher-shade")
+        shade.set_valign(Gtk.Align.FILL)
+        shade.set_halign(Gtk.Align.FILL)
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        card.add_css_class("launcher-card")
+        card.set_halign(Gtk.Align.CENTER)
+        card.set_valign(Gtk.Align.CENTER)
+        card.set_size_request(760, 600)
+
+        title = Gtk.Label(label="Aplicativos")
+        title.add_css_class("launcher-title")
+        title.set_halign(Gtk.Align.START)
+        subtitle = Gtk.Label(label="Seu espaço SKYPRO")
+        subtitle.add_css_class("launcher-subtitle")
+        subtitle.set_halign(Gtk.Align.START)
+        search = Gtk.SearchEntry()
+        search.set_placeholder_text("Buscar aplicativos…")
+        grid = Gtk.FlowBox()
+        grid.set_selection_mode(Gtk.SelectionMode.NONE)
+        grid.set_max_children_per_line(5)
+        grid.set_min_children_per_line(3)
+        grid.set_row_spacing(10)
+        grid.set_column_spacing(10)
+        grid.set_homogeneous(True)
+        cards = []
+        for app in self.applications:
+            name = app.get_display_name() or app.get_name() or "Aplicativo"
+            button = Gtk.Button()
+            button.add_css_class("app-card")
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+            content.set_halign(Gtk.Align.CENTER)
+            icon = app.get_icon()
+            image = Gtk.Image.new_from_gicon(icon) if icon else Gtk.Image.new_from_icon_name("application-x-executable-symbolic")
+            image.set_pixel_size(32)
+            label = Gtk.Label(label=name)
+            label.set_max_width_chars(16)
+            label.set_ellipsize(Pango.EllipsizeMode.END)
+            content.append(image)
+            content.append(label)
+            button.set_child(content)
+            button.connect("clicked", lambda _button, selected=app: self.launch_app(selected))
+            grid.append(button)
+            cards.append((button.get_parent(), name.casefold()))
+
+        def filter_apps(entry):
+            query = entry.get_text().strip().casefold()
+            for button, name in cards:
+                button.set_child_visible(not query or query in name)
+
+        search.connect("search-changed", filter_apps)
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.set_child(grid)
+        card.append(title)
+        card.append(subtitle)
+        card.append(search)
+        card.append(scroll)
+        shade.append(card)
+        window.set_child(shade)
+        key = Gtk.EventControllerKey()
+        key.connect("key-pressed", self.launcher_key)
+        window.add_controller(key)
+        window.connect("close-request", self.close_launcher)
+        self.launcher = window
+        self.launcher_search = search
+        window.present()
+        GLib.idle_add(search.grab_focus)
+
+    def launcher_key(self, _controller, keyval, _keycode, _state):
+        if keyval == Gdk.KEY_Escape:
+            self.close_launcher(self.launcher)
+            return True
+        return False
+
+    def close_launcher(self, _window):
+        if self.launcher is not None:
+            self.launcher.destroy()
+            self.launcher = None
+        return True
+
+    def launch_app(self, app):
+        try:
+            app.launch([], None)
+        except GLib.Error as error:
+            self.show_message("Não foi possível abrir o aplicativo", str(error))
+        self.close_launcher(self.launcher)
+
+    def open_browser(self):
+        self.launch_named(("firefox-esr", "firefox"))
+
+    def open_store(self):
+        webbrowser.open("https://www.debian.org/distrib/packages")
+
+    def open_trash(self):
+        trash = HOME / ".local/share/Trash/files"
+        trash.mkdir(parents=True, exist_ok=True)
+        self.open_files(trash)
+
+    def open_games(self):
+        games = [app for app in self.applications if "game" in (app.get_categories() or "").casefold()]
+        if games:
+            self.show_applications("Jogos", games)
+        else:
+            self.show_message("Jogos", "Ainda não há jogos instalados. Use a Loja para explorar os pacotes Debian.")
+
+    def launch_named(self, names):
+        for name in names:
+            try:
+                subprocess.Popen([name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                return
+            except OSError:
+                continue
+        self.show_message("Aplicativo indisponível", "O comando solicitado não está instalado nesta imagem.")
+
+    def show_power_menu(self):
+        dialog = Gtk.Dialog(title="Sessão SKYPRO", transient_for=self.get_active_window(), modal=True)
+        dialog.add_button("Cancelar", Gtk.ResponseType.CANCEL)
+        dialog.add_button("Reiniciar", Gtk.ResponseType.APPLY)
+        dialog.add_button("Desligar", Gtk.ResponseType.ACCEPT)
+        dialog.connect("response", self.power_response)
+        dialog.present()
+
+    @staticmethod
+    def power_response(dialog, response):
+        dialog.destroy()
+        if response == Gtk.ResponseType.ACCEPT:
+            subprocess.Popen(["systemctl", "poweroff"])
+        elif response == Gtk.ResponseType.APPLY:
+            subprocess.Popen(["systemctl", "reboot"])
+
+    def open_settings(self):
+        window = Gtk.ApplicationWindow(application=self, title="Configurações SKYPRO")
+        window.set_default_size(620, 430)
+        window.add_css_class("settings-window")
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        content.set_margin_top(24)
+        content.set_margin_bottom(24)
+        content.set_margin_start(28)
+        content.set_margin_end(28)
+        heading = Gtk.Label(label="Aparência")
+        heading.add_css_class("launcher-title")
+        heading.set_halign(Gtk.Align.START)
+        description = Gtk.Label(label="Escolha a cor de destaque da interface SKYPRO.")
+        description.add_css_class("launcher-subtitle")
+        description.set_halign(Gtk.Align.START)
+        panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        panel.add_css_class("settings-panel")
+        label = Gtk.Label(label="Cor de destaque")
+        label.set_halign(Gtk.Align.START)
+        choices = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        for name, color in ACCENTS.items():
+            button = Gtk.Button(label=name)
+            button.add_css_class("accent-button")
+            button.connect("clicked", lambda _button, selected=color: self.set_accent(selected))
+            choices.append(button)
+        panel.append(label)
+        panel.append(choices)
+        content.append(heading)
+        content.append(description)
+        content.append(panel)
+        window.set_child(content)
+        window.present()
+
+    def set_accent(self, color):
+        global ACCENT
+        ACCENT = color
+        SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        SETTINGS_PATH.write_text(json.dumps({"accent": color}), encoding="utf-8")
+        self.apply_css()
+
+    def open_files(self, path):
+        window = Gtk.ApplicationWindow(application=self, title="Arquivos SKYPRO")
+        window.set_default_size(760, 520)
+        window.add_css_class("files-window")
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        toolbar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        toolbar.set_margin_top(12)
+        toolbar.set_margin_bottom(12)
+        toolbar.set_margin_start(12)
+        toolbar.set_margin_end(12)
+        location = Gtk.Entry()
+        location.set_hexpand(True)
+        toolbar.append(self.icon_button("go-up-symbolic", "Pasta anterior", lambda: navigate(current[0].parent)))
+        toolbar.append(self.icon_button("user-home-symbolic", "Pasta pessoal", lambda: navigate(HOME)))
+        toolbar.append(location)
+        root.append(toolbar)
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        rows = Gtk.ListBox()
+        rows.set_selection_mode(Gtk.SelectionMode.NONE)
+        scroll.set_child(rows)
+        root.append(scroll)
+        window.set_child(root)
+        current = [pathlib.Path(path)]
+        file_paths = {}
+
+        def navigate(target):
+            target = pathlib.Path(target).expanduser()
+            try:
+                target = target.resolve(strict=True)
+                if not target.is_dir():
+                    return
+                entries = sorted(target.iterdir(), key=lambda item: (not item.is_dir(), item.name.casefold()))
+            except OSError as error:
+                self.show_message("Não foi possível abrir a pasta", str(error))
+                return
+            current[0] = target
+            location.set_text(str(target))
+            while child := rows.get_first_child():
+                rows.remove(child)
+            file_paths.clear()
+            for item in entries:
+                row = Gtk.ListBoxRow()
+                box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+                box.add_css_class("file-row")
+                icon = Gtk.Image.new_from_icon_name("folder-symbolic" if item.is_dir() else "text-x-generic-symbolic")
+                icon.set_pixel_size(22)
+                name = Gtk.Label(label=item.name)
+                name.set_xalign(0)
+                name.set_hexpand(True)
+                kind = Gtk.Label(label="Pasta" if item.is_dir() else "Arquivo")
+                kind.add_css_class("launcher-subtitle")
+                box.append(icon)
+                box.append(name)
+                box.append(kind)
+                row.set_child(box)
+                file_paths[row] = item
+                rows.append(row)
+            if not entries:
+                empty = Gtk.Label(label="Esta pasta está vazia.")
+                empty.set_margin_top(24)
+                rows.append(empty)
+
+        def on_row_activated(_list, row):
+            path = file_paths.get(row)
+            if path is not None:
+                self.open_file(path)
+
+        rows.connect("row-activated", on_row_activated)
+        location.connect("activate", lambda entry: navigate(entry.get_text()))
+        navigate(path)
+        window.present()
+
+    def open_file(self, path):
+        try:
+            if path.is_dir():
+                self.open_files(path)
+            else:
+                Gio.AppInfo.launch_default_for_uri(path.as_uri(), None)
+        except (OSError, GLib.Error) as error:
+            self.show_message("Não foi possível abrir", str(error))
+
+    def show_applications(self, title, apps):
+        window = Gtk.ApplicationWindow(application=self, title=title)
+        window.set_default_size(560, 420)
+        grid = Gtk.FlowBox()
+        grid.set_selection_mode(Gtk.SelectionMode.NONE)
+        grid.set_max_children_per_line(4)
+        for app in apps:
+            button = Gtk.Button(label=app.get_display_name() or app.get_name())
+            button.connect("clicked", lambda _button, selected=app: self.launch_app(selected))
+            grid.append(button)
+        window.set_child(grid)
+        window.present()
+
+    def show_message(self, title, message):
+        dialog = Gtk.AlertDialog.new(title)
+        dialog.set_detail(message)
+        dialog.show(self.get_active_window())
+
+
+def main():
+    app = SkyproShell()
+    return app.run(sys.argv)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
