@@ -9,7 +9,7 @@ lb config noauto \
   --security false \
   --initsystem systemd \
   --binary-images iso-hybrid \
-  --debian-installer live \
+  --debian-installer false \
   --iso-application "SKYPRO Linux" \
   --iso-publisher "SKYPRO" \
   --iso-volume "SKYPRO_LIVE" \

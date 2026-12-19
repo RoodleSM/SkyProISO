@@ -40,7 +40,7 @@ jobs:
           done
           grep -R -n 'dists/.*Contents-' /usr/lib/live/build || true
 
-      - name: Build installable live image
+      - name: Build bootable live image
         run: |
           chmod +x auto/config auto/build auto/clean \
             config/hooks/normal/010-skypro-session.hook.chroot

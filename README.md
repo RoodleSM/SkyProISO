@@ -6,7 +6,7 @@ KDE.
 
 ## O que já está incluído
 
-- ISO híbrida live e instalável com o instalador Debian em modo live.
+- ISO híbrida inicializável por USB, com sessão live SKYPRO.
 - Firmware de rede Intel, Broadcom, Atheros e Realtek para ampliar o suporte Wi-Fi.
 - Sessão SKYPRO iniciada pelo `greetd`.
 - Área de trabalho própria com papel de parede vetorial, atalhos laterais,
@@ -40,9 +40,8 @@ sudo ./auto/config
 sudo ./auto/build
 ```
 
-O arquivo ISO será criado na pasta atual ao final da compilação. O primeiro
-boot live usa o usuário `user`; o instalador pode instalar essa mesma sessão em
-disco. Em uma instalação concluída, entre com o usuário criado pelo instalador.
+O arquivo ISO será criado na pasta atual ao final da compilação. Inicie pelo
+pendrive no modo live; o primeiro boot usa o usuário `user`.
 
 Abra `preview.html` em um navegador para ver a direção visual da área de
 trabalho SKYPRO.
