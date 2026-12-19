@@ -30,14 +30,15 @@ jobs:
             live-build debootstrap squashfs-tools xorriso \
             grub-pc-bin grub-efi-amd64-bin mtools dosfstools
 
-      - name: Fix Debian Contents index path in live-build
+      - name: Fix Debian Contents index paths in live-build
         run: |
-          script=/usr/lib/live/build/lb_chroot_linux-image
-          sudo sed -i \
-            -e 's|/dists/${LB_DISTRIBUTION}/Contents-|/dists/${LB_DISTRIBUTION}/main/Contents-|g' \
-            -e 's|/dists/${LB_PARENT_DISTRIBUTION}/Contents-|/dists/${LB_PARENT_DISTRIBUTION}/main/Contents-|g' \
-            "$script"
-          grep -n 'Contents-' "$script"
+          grep -RIlF 'Contents-${LB_ARCHITECTURES}.gz' /usr/lib/live/build | while IFS= read -r script; do
+            sudo sed -i \
+              -e 's|/dists/${LB_DISTRIBUTION}/Contents-|/dists/${LB_DISTRIBUTION}/main/Contents-|g' \
+              -e 's|/dists/${LB_PARENT_DISTRIBUTION}/Contents-|/dists/${LB_PARENT_DISTRIBUTION}/main/Contents-|g' \
+              "$script"
+          done
+          grep -R -n 'dists/.*Contents-' /usr/lib/live/build || true
 
       - name: Build installable live image
         run: |
