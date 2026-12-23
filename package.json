@@ -1,0 +1,75 @@
+{
+  "name": "skypro",
+  "version": "0.1.0",
+  "description": "Cliente não oficial para GeForce NOW (WebRTC) para PC, em Electron + TypeScript",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node scripts/build-desktop.mjs",
+    "test": "tsc -p tsconfig.test.json && node scripts/run-tests.mjs",
+    "desktop": "npm run build && electron .",
+    "desktop:dist": "npm run build:prod && electron-builder --publish never",
+    "desktop:dist:win": "npm run build:prod && electron-builder --win --publish never",
+    "build:prod": "node scripts/build-desktop.mjs --production",
+    "desktop:deb": "npm run build:prod && electron-builder --linux deb --publish never"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.5",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.24.0",
+    "events": "^3.3.0",
+    "qrcode": "^1.5.4",
+    "typescript": "^5.6.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "@types/ws": "^8.5.13"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "dev.skypro.desktop",
+    "productName": "SKYPRO",
+    "files": [
+      "electron/**",
+      "www-desktop/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "maintainer": "RoodleSM <RoodleSM@users.noreply.github.com>"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.games"
+    }
+  },
+  "author": {
+    "name": "RoodleSM",
+    "email": "RoodleSM@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/RoodleSM/SkyDesktop"
+}

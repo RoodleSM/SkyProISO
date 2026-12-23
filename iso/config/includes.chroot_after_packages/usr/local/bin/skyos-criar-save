@@ -1,0 +1,37 @@
+#!/bin/sh
+# Cria o "save" no pendrive: uma partição com rótulo "persistence" que guarda o login e o Wi-Fi.
+# Uso (como root, no SkyOS ao vivo):  sudo skyos-criar-save
+set -e
+[ "$(id -u)" -eq 0 ] || exec sudo "$0" "$@"
+
+# Descobre o disco do pendrive (onde a ISO está montada).
+MED=$(findmnt -n -o SOURCE /run/live/medium 2>/dev/null || true)
+[ -n "$MED" ] || { echo "Não achei o pendrive do SkyOS (/run/live/medium)."; exit 1; }
+DISK=/dev/$(lsblk -no PKNAME "$MED" | head -n1)
+[ -b "$DISK" ] || { echo "Disco inválido: $DISK"; exit 1; }
+
+if blkid -L persistence >/dev/null 2>&1; then
+	echo "O save já existe neste pendrive."; exit 0
+fi
+
+echo "Pendrive: $DISK"
+echo "Vou criar uma partição de save no espaço livre dele (não apaga a ISO)."
+LAST=$(parted -ms "$DISK" unit MB print free | tail -n1)
+START=$(echo "$LAST" | cut -d: -f2 | tr -d MB)
+case "$LAST" in *free*) ;; *) echo "Sem espaço livre no pendrive."; exit 1;; esac
+
+parted -s "$DISK" mkpart persistence ext4 "${START}MB" 100%
+sleep 2; partprobe "$DISK" || true
+PART=$(lsblk -lnpo NAME "$DISK" | tail -n1)
+mkfs.ext4 -F -L persistence "$PART"
+
+mkdir -p /mnt/skysave
+mount "$PART" /mnt/skysave
+# Guarda a home do usuário (login do app, Wi-Fi do usuário) e as redes do NetworkManager.
+cat > /mnt/skysave/persistence.conf <<EOF
+/home union,source=home
+/etc/NetworkManager/system-connections union,source=nm
+/var/lib/bluetooth union,source=bluetooth
+EOF
+umount /mnt/skysave
+echo "Pronto. Reinicie pelo pendrive: o login e o Wi-Fi passam a ficar salvos."

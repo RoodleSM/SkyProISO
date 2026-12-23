@@ -1,0 +1,6 @@
+#!/bin/sh
+# Abre o instalador Calamares por cima do SKYPRO. Precisa de root: o usuário "sky" tem sudo sem senha.
+export QT_QPA_PLATFORM=wayland
+export XDG_SESSION_TYPE=wayland
+# O Calamares com Wayland às vezes cai; xcb (XWayland) é o plano B.
+sudo -E calamares -d 2>/tmp/calamares.log || { QT_QPA_PLATFORM=xcb sudo -E calamares -d 2>>/tmp/calamares.log; }

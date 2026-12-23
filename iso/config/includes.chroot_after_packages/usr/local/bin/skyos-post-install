@@ -1,0 +1,41 @@
+#!/bin/sh
+# Roda dentro do sistema recém-instalado (pelo Calamares).
+# Objetivo: o PC instalado liga direto no SKYPRO, igual ao modo ao vivo, e o login fica salvo no disco.
+set -e
+
+# Descobre o usuário criado no instalador (primeiro UID 1000+ que não seja "sky" do modo ao vivo).
+U=$(getent passwd | awk -F: '$3>=1000 && $3<60000 && $1!="sky"{print $1; exit}')
+[ -n "$U" ] || U=sky
+
+# Autologin no tty1..tty6 para esse usuário.
+mkdir -p /etc/systemd/system/getty@.service.d
+cat > /etc/systemd/system/getty@.service.d/autologin.conf <<EOF
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty -o '-p -f -- \\u' --noclear --autologin $U %I \$TERM
+EOF
+
+# O .bash_profile do sistema ao vivo abre o Cage no tty1; copia para o usuário novo.
+H=$(getent passwd "$U" | cut -d: -f6)
+if [ -f /home/sky/.bash_profile ] && [ "$U" != sky ]; then
+	cp /home/sky/.bash_profile "$H/.bash_profile"
+	chown "$U:$U" "$H/.bash_profile"
+fi
+for g in audio video input render plugdev netdev bluetooth sudo; do
+	getent group "$g" >/dev/null && usermod -aG "$g" "$U" || true
+done
+# sudo sem senha para o instalador/Wi-Fi do app, como no modo ao vivo.
+echo "$U ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/skyos
+chmod 440 /etc/sudoers.d/skyos
+
+# Remove o usuário e o que só serve ao vivo.
+if [ "$U" != sky ] && getent passwd sky >/dev/null; then
+	userdel -r sky 2>/dev/null || true
+fi
+rm -f /etc/live/config.conf 2>/dev/null || true
+apt-get -y purge live-boot live-config live-config-systemd calamares calamares-settings-debian 2>/dev/null || true
+rm -f /usr/local/bin/skyos-installer
+
+# Garante os serviços.
+systemctl enable NetworkManager.service bluetooth.service || true
+exit 0

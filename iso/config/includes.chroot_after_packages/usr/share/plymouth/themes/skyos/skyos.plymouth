@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=SkyOS
+Description=Tela de inicializacao do SKYPRO
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/skyos
+ScriptFile=/usr/share/plymouth/themes/skyos/skyos.script

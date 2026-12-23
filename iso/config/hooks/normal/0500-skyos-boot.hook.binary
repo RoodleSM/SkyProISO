@@ -1,0 +1,24 @@
+#!/bin/sh
+# Personaliza o menu de boot da ISO (roda dentro da pasta binary/).
+set -e
+if [ -f boot/grub/grub.cfg ]; then
+cat >> boot/grub/grub.cfg <<'CFG'
+
+# SkyOS
+unset theme
+insmod all_video
+insmod gfxterm
+insmod png
+if loadfont $prefix/unicode.pf2 || loadfont $prefix/fonts/unicode.pf2; then
+  set gfxmode=auto
+  terminal_output gfxterm
+  background_image /boot/grub/skyos.png
+fi
+set color_normal=white/black
+set menu_color_normal=white/black
+set menu_color_highlight=black/white
+CFG
+else
+  echo "AVISO: boot/grub/grub.cfg nao encontrado; GRUB sem personalizacao"
+fi
+[ -f isolinux/splash.png ] && cp skyos/splash-bios.png isolinux/splash.png || true

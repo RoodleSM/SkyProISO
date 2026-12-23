@@ -1,0 +1,90 @@
+#!/bin/sh
+# Ajustes finais dentro do chroot (rodam uma vez, na construção da ISO).
+set -e
+
+# Usuário do kiosk. Criado aqui (e não pelo live-config) porque a imagem não instala pacotes
+# "recomendados"; sem o usuário o autologin falha com "Authentication failure".
+getent passwd sky >/dev/null || useradd -m -s /bin/bash sky
+for g in audio video input render plugdev netdev bluetooth sudo; do
+	getent group "$g" >/dev/null && usermod -aG "$g" sky || true
+done
+passwd -d sky
+mkdir -p /etc/sudoers.d
+echo 'sky ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/skyos
+chmod 440 /etc/sudoers.d/skyos
+cat > /home/sky/.bash_profile <<'PROFILE'
+# SkyOS: no tty1 abre o SKYPRO em tela cheia (Cage); no tty2 abre o gerenciador de Wi-Fi.
+if [ -z "${WAYLAND_DISPLAY:-}" ]; then
+	case "$(tty)" in
+		/dev/tty1)
+			sway -c /etc/skyos/sway.conf || cage -d -s -- /usr/local/bin/skyos-session
+			echo
+			echo "O SKYPRO foi encerrado (codigo $?). Para tentar de novo:"
+			echo "  sway -c /etc/skyos/sway.conf"
+			;;
+		/dev/tty2) exec /usr/local/bin/skyos-wifi ;;
+	esac
+fi
+PROFILE
+chown sky:sky /home/sky/.bash_profile
+
+# O zip/Windows pode perder a permissão de execução.
+chmod 755 /usr/local/bin/skyos-session /usr/local/bin/skyos-ctl /usr/local/bin/skyos-wifi /usr/local/bin/skyos-browser /usr/local/bin/skyos-installer /usr/local/bin/skyos-post-install /usr/local/bin/skyos-criar-save
+
+# O Chromium do Electron precisa do sandbox; garante o bit SUID caso o kernel bloqueie user namespaces.
+[ -f /opt/SKYPRO/chrome-sandbox ] && chmod 4755 /opt/SKYPRO/chrome-sandbox || true
+
+systemctl enable NetworkManager.service bluetooth.service || true
+systemctl disable NetworkManager-wait-online.service 2>/dev/null || true
+
+# Firmware Intel extra (os nomes dos pacotes mudam entre versões; se faltar, segue sem ele).
+apt-get install -y --no-install-recommends firmware-intel-graphics firmware-intel-misc firmware-intel-sound || true
+
+# Tela de inicializacao (Plymouth) no lugar das mensagens de boot. Nunca derruba a construcao.
+plymouth-set-default-theme skyos || echo "AVISO: tema Plymouth nao aplicado"
+update-initramfs -u -k all || echo "AVISO: initramfs nao atualizado"
+
+# Spotify oficial (já vem instalado; ele aparece como dispositivo no Spotify Connect do celular).
+# NUNCA pode derrubar a construção da ISO: se algo falhar, tudo do Spotify é desfeito e a ISO sai sem ele
+# (o botão Música então oferece instalar). O repositório só fica durante a instalação, para que um
+# problema de chave no futuro não quebre os "apt update" que o live-build faz depois.
+install_spotify() {
+	apt-get install -y --no-install-recommends curl gnupg ca-certificates || return 1
+	: > /usr/share/keyrings/spotify.gpg
+	ok=0
+	for k in 5384CE82BA52C83A C85668DF69375001; do
+		if curl -fsSL "https://download.spotify.com/debian/pubkey_$k.gpg" | gpg --dearmor > "/tmp/spotify-$k.gpg" 2>/dev/null && [ -s "/tmp/spotify-$k.gpg" ]; then
+			cat "/tmp/spotify-$k.gpg" >> /usr/share/keyrings/spotify.gpg; ok=1
+		fi
+		rm -f "/tmp/spotify-$k.gpg"
+	done
+	[ "$ok" = 1 ] || return 1
+	echo "deb [signed-by=/usr/share/keyrings/spotify.gpg] https://repository.spotify.com stable non-free" > /etc/apt/sources.list.d/spotify.list
+	apt-get update || return 1
+	apt-get install -y -o APT::Install-Recommends=true spotify-client || return 1
+}
+if install_spotify; then
+	echo "Spotify instalado."
+else
+	echo "AVISO: Spotify nao foi instalado nesta ISO"
+	apt-get remove -y spotify-client 2>/dev/null || true
+fi
+rm -f /etc/apt/sources.list.d/spotify.list /usr/share/keyrings/spotify.gpg
+apt-get update || true
+
+# Não suspender nem ignorar o PC por inatividade ou por fechar a tampa.
+mkdir -p /etc/systemd/logind.conf.d
+cat > /etc/systemd/logind.conf.d/skyos.conf <<'CONF'
+[Login]
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+IdleAction=ignore
+CONF
+
+: > /etc/motd
+
+# Firefox: página inicial simples e sem pop-ups de primeira execução.
+mkdir -p /etc/firefox/policies
+cat > /etc/firefox/policies/policies.json <<'POL'
+{ "policies": { "DisableTelemetry": true, "DontCheckDefaultBrowser": true, "OverrideFirstRunPage": "", "OverridePostUpdatePage": "", "NoDefaultBookmarks": true } }
+POL

@@ -1,0 +1,78 @@
+# --- base / idioma ---
+locales
+keyboard-configuration
+console-setup
+sudo
+ca-certificates
+xdg-utils
+# --- rede ---
+network-manager
+wpasupplicant
+iw
+rfkill
+wireless-regdb
+# --- firmware (Wi-Fi, áudio e vídeo Intel) ---
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-misc-nonfree
+firmware-sof-signed
+# --- vídeo Intel (decodificação por hardware via VA-API) ---
+mesa-vulkan-drivers
+libgl1-mesa-dri
+mesa-va-drivers
+intel-media-va-driver-non-free
+vainfo
+# --- sessão de jogo em tela cheia ---
+cage
+plymouth
+sway
+playerctl
+netcat-openbsd
+seatd
+xwayland
+dbus-user-session
+libpam-systemd
+polkitd
+# --- áudio e bluetooth ---
+pipewire
+pipewire-pulse
+pipewire-alsa
+pulseaudio-utils
+wireplumber
+alsa-utils
+bluez
+libspa-0.2-bluetooth
+# --- fontes ---
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-dejavu-core
+# --- OBS Studio (transmissão/gravação; captura de tela pelo portal wlr + PipeWire) ---
+obs-studio
+xdg-desktop-portal
+xdg-desktop-portal-wlr
+slurp
+# --- Spotify (plano B de instalação) ---
+flatpak
+# --- navegador e instalador ---
+firefox-esr
+firefox-esr-l10n-pt-br
+calamares
+calamares-settings-debian
+# --- persistência (save no pendrive) e instalação ---
+live-boot
+live-config
+live-config-systemd
+parted
+e2fsprogs
+dosfstools
+rsync
+squashfs-tools
+efibootmgr
+grub-efi-amd64
+grub-pc-bin
+os-prober
+cryptsetup
+# --- Qt do Calamares ---
+qt6-wayland
+libxcb-cursor0

@@ -1,0 +1,29 @@
+#!/bin/sh
+# Roda dentro do sway (ou do Cage, se o sway não abrir). Abre o SKYPRO e o reabre se ele travar.
+# Sair do app pelo menu (código 0) desliga o computador, como "Desligar" no SteamOS.
+export XDG_CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-sway}"
+export SKYPRO_KIOSK=1
+export XDG_SESSION_TYPE=wayland
+export ELECTRON_OZONE_PLATFORM_HINT=wayland
+
+# Wi-Fi/Bluetooth bloqueados por software (rfkill) somem da lista: libera.
+rfkill unblock bluetooth wifi 2>/dev/null
+
+APP=""
+for p in /opt/SKYPRO/skypro /opt/SKYPRO/SKYPRO /usr/bin/skypro; do
+	[ -x "$p" ] && APP="$p" && break
+done
+[ -n "$APP" ] || { echo "SKYPRO não encontrado" >&2; sleep 30; exit 1; }
+
+while true; do
+	"$APP" --ozone-platform=wayland \
+		--enable-features=AcceleratedVideoDecodeLinux,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,VaapiIgnoreDriverChecks \
+		--ignore-gpu-blocklist --enable-gpu-rasterization --enable-zero-copy \
+		--disable-renderer-backgrounding --disable-background-timer-throttling --no-first-run
+	code=$?
+	if [ "$code" -eq 0 ]; then
+		systemctl poweroff
+		exit 0
+	fi
+	sleep 2
+done

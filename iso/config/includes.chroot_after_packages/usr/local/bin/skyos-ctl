@@ -1,0 +1,14 @@
+#!/bin/sh
+# Atalhos globais do SKYPRO (chamados pelo sway).
+#   menu  F1: volta ao SKYPRO (o app que estava na frente fica minimizado, rodando) e abre/fecha o menu.
+#   home  F2: só volta ao SKYPRO, sem abrir o menu (minimiza o app atual).
+SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/skypro.sock"
+case "$1" in
+	menu)
+		swaymsg workspace number 1 >/dev/null 2>&1
+		printf 'menu\n' | nc -U -N -w 1 "$SOCK" >/dev/null 2>&1
+		;;
+	home) swaymsg workspace number 1 >/dev/null 2>&1 ;;
+	*) echo "uso: skyos-ctl menu|home" >&2; exit 1 ;;
+esac
+exit 0

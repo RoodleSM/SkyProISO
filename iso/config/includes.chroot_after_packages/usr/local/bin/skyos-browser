@@ -1,0 +1,54 @@
+#!/bin/sh
+# Abre o Firefox com abas e barra de endereço (área 2 do sway, ocupando a tela toda). Fechou o Firefox, volta para o SKYPRO.
+# SEMPRE um Firefox só: se já houver um aberto, a página nova vai para ele (nova aba). Duas cópias
+# no mesmo perfil dão o erro "Firefox is already running, but is not responding".
+export MOZ_ENABLE_WAYLAND=1
+export MOZ_USE_XINPUT2=1
+url="${1:-https://www.google.com}"
+ME="$(id -u)"
+P="$HOME/.skyos/nvidia-profile"
+running() { pgrep -u "$ME" -x 'firefox-esr|firefox' >/dev/null 2>&1; }
+
+# Há janela do Firefox na tela? (sem sway, assume que sim)
+window() {
+	tree="$(swaymsg -t get_tree 2>/dev/null)" || return 0
+	printf '%s' "$tree" | grep -qiE '"(app_id|class)": *"[^"]*firefox'
+}
+# Fica vivo enquanto o Firefox estiver aberto: se este script sair antes, o SKYPRO acha que o
+# navegador fechou e volta sozinho para a tela inicial.
+wait_close() {
+	sleep 2
+	while running; do sleep 2; done
+	exit 0
+}
+
+start_new() {
+	case "$url" in
+		https://nvidia.com/*|https://*.nvidia.com/*|https://geforcenow.com/*|https://*.geforcenow.com/*)
+			# Páginas da NVIDIA (criar conta / plano grátis): idioma preferido en-US, para o site não trocar a
+			# versão que o usuário escolheu só pelo idioma do navegador. Perfil próprio. Não muda IP nem
+			# localização: se o site decidir pela localização, a decisão continua dele.
+			mkdir -p "$P"
+			rm -f "$P/lock" "$P/.parentlock" # sobra de um Firefox que foi fechado à força
+			printf '%s\n' 'user_pref("intl.accept_languages", "en-US, en");' > "$P/user.js"
+			firefox-esr --profile "$P" "$url"
+			wait_close
+			;;
+	esac
+	firefox-esr "$url"
+	wait_close
+}
+
+if running; then
+	# Dá um tempo para a janela aparecer (ou para o processo terminar de fechar).
+	i=0
+	while running && ! window && [ "$i" -lt 5 ]; do sleep 1; i=$((i + 1)); done
+	if running && window; then
+		[ -z "$1" ] && wait_close
+		timeout 8 firefox-esr --new-tab "$url" && wait_close
+	fi
+	# Sobrou um processo sem janela, ou travado: fecha e abre de novo.
+	pkill -u "$ME" -x 'firefox-esr|firefox'
+	sleep 1
+fi
+start_new

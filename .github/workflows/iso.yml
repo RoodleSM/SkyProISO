@@ -1,0 +1,61 @@
+name: ISO
+
+# Gera a SkyOS: ISO live (Debian 13) para PCs Intel que abre o SKYPRO em tela cheia.
+# Rode em Actions → ISO → Run workflow. A ISO sai em "Artifacts" (leva 15 a 30 min).
+on:
+  workflow_dispatch:
+  push:
+    tags: ["iso-*"]
+
+jobs:
+  deb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck && npm test
+      - run: npm run desktop:deb
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skypro-deb
+          path: release/*.deb
+          if-no-files-found: error
+
+  iso:
+    needs: deb
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: skypro-deb
+          path: iso/config/packages.chroot
+      - name: Permissões (o zip/Windows pode perder o bit de execução)
+        run: chmod +x iso/auto/config iso/config/hooks/live/*.chroot iso/config/hooks/normal/*.binary iso/config/includes.chroot_after_packages/usr/local/bin/*
+      - name: Construir a ISO (Debian 13 em container privilegiado)
+        run: |
+          docker run --rm --privileged -v "$PWD/iso:/build" -w /build debian:trixie bash -ec '
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y live-build debootstrap xorriso squashfs-tools mtools dosfstools ca-certificates
+            lb clean --purge || true
+            lb config
+            lb build
+          '
+      - name: Nome e checksum
+        run: |
+          cd iso
+          ls -la *.iso
+          mv live-image-amd64.hybrid.iso SkyOS-intel-amd64.iso
+          sha256sum SkyOS-intel-amd64.iso | tee SkyOS-intel-amd64.iso.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SkyOS-intel-iso
+          path: |
+            iso/SkyOS-intel-amd64.iso
+            iso/SkyOS-intel-amd64.iso.sha256
+          if-no-files-found: error

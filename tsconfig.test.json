@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "module": "NodeNext", "moduleResolution": "NodeNext", "noEmit": false, "outDir": "dist-test", "rootDir": "." },
+  "include": ["src/engine", "src/core", "src/renderer/keymap.ts", "src/renderer/gamepad.ts", "src/renderer/progress.ts", "src/renderer/touch.ts", "src/renderer/virtualPad.ts", "src/renderer/virtualKeyboard.ts", "src/renderer/padInput.ts", "src/renderer/prefs.ts", "src/renderer/motion.ts", "src/mobile/nativeNet.ts", "src/mobile/secureStore.ts", "test"]
+}

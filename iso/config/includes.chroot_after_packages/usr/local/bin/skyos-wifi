@@ -1,0 +1,9 @@
+#!/bin/sh
+# Ctrl+Alt+F2 abre esta tela para conectar no Wi-Fi. Ctrl+Alt+F1 volta para o SKYPRO.
+while true; do
+	clear
+	echo "SkyOS - Wi-Fi"
+	echo "Use as setas e Enter. Quando terminar, aperte Ctrl+Alt+F1 para voltar ao SKYPRO."
+	echo
+	nmtui
+done

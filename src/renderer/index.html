@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; media-src 'self' blob:; connect-src 'self' https://localhost http://localhost; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080c13" />
+  <title>SKYPRO</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="desktop.css" />
+</head>
+<body>
+  <div id="boot" aria-hidden="true"><img src="skypro.png" alt="" /></div>
+
+  <section id="view-library" class="view lib" hidden>
+    <svg class="bg" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#243a65" stop-opacity=".0"/><stop offset=".55" stop-color="#405882" stop-opacity=".85"/><stop offset="1" stop-color="#111b2f" stop-opacity=".2"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#405882" stop-opacity=".9"/><stop offset="1" stop-color="#15223c" stop-opacity=".0"/></linearGradient>
+        <radialGradient id="g3" cx=".2" cy="1" r=".8"><stop offset="0" stop-color="#2e4a82" stop-opacity=".55"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path d="M760 0 C1000 60 1250 30 1672 -30 L1672 330 C1500 200 1250 150 1040 70 C940 34 860 12 760 0 Z" fill="url(#g1)"/>
+      <path d="M1180 0 C1330 40 1500 20 1672 -10 L1672 120 C1500 90 1330 70 1180 0 Z" fill="url(#g2)" opacity=".7"/>
+      <path d="M0 150 C60 120 130 60 190 0 L0 0 Z" fill="url(#g2)" opacity=".85"/>
+      <path d="M0 560 C70 600 120 660 150 720 C80 700 30 690 0 700 Z" fill="url(#g2)" opacity=".5"/>
+      <rect x="0" y="500" width="1672" height="441" fill="url(#g3)"/>
+    </svg>
+
+    <header class="top">
+      <div class="brand" aria-label="SKYPRO"><img class="brand-logo" src="skypro.png" alt="" /><b class="wordmark">SKYPRO</b></div>
+    <button id="sb-toggle" class="sb-toggle" type="button" title="Expandir menu" aria-label="Expandir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 5v14" stroke="currentColor" stroke-width="2"/></svg></button>
+      <nav class="pill" role="tablist" aria-label="Navegação">
+        <i class="nav-ind" id="nav-ind" aria-hidden="true"></i>
+        <button id="nav-home" title="Início" class="nav on" role="tab" aria-selected="true" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M12 3.2 2.5 11.6c-.5.4-.2 1.2.4 1.2H5V20c0 .6.4 1 1 1h4v-5.5h4V21h4c.6 0 1-.4 1-1v-7.2h2.1c.6 0 .9-.8.4-1.2z" fill="currentColor"/></svg><span>Início</span></button>
+        <button id="nav-lib" title="Minha biblioteca" class="nav" role="tab" aria-selected="false" aria-label="Minha biblioteca"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2.2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2.2" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="2.2" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="2.2" fill="currentColor"/></svg><span>Minha biblioteca</span></button>
+        <button id="nav-store" title="Loja" class="nav" role="tab" aria-selected="false" aria-label="Loja"><svg viewBox="0 0 24 24"><path d="M5.2 8h13.6c.6 0 1.1.5 1.1 1.1l-.8 10.5c-.1.8-.7 1.4-1.5 1.4H6.4c-.8 0-1.4-.6-1.5-1.4L4.1 9.1C4.1 8.5 4.6 8 5.2 8z" fill="currentColor"/><path d="M8.5 8V7a3.5 3.5 0 0 1 7 0v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.2 13.2c.7 1.2 1.7 1.8 2.8 1.8s2.1-.6 2.8-1.8" fill="none" stroke="#0c121e" stroke-width="1.5" stroke-linecap="round"/></svg><span>Loja</span></button>
+        <button id="nav-acc" title="Conta" class="nav" role="tab" aria-selected="false" aria-label="Conta"><span class="avatar nav-av" id="nav-av"><img alt="" hidden /><b>?</b></span><span>Conta</span></button>
+        <button id="btn-settings" title="Configurações" class="nav" aria-label="Configurações"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span>Configurações</span></button>
+      </nav>
+    </header>
+
+    <div id="resume-banner" class="resume" hidden>
+      <span id="resume-text">Você tem uma sessão aberta na nuvem.</span>
+      <button id="resume-go" type="button" class="primary">Retomar</button>
+      <button id="resume-end" type="button">Encerrar</button>
+    </div>
+
+    <main id="page-home" class="page home">
+      <header class="topbar"><h2 class="tb-title">Início</h2><small id="tb-count" class="tb-count"></small><i class="sp"></i>
+        <label class="search tb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="home-search" type="search" placeholder="Buscar na loja…" autocomplete="off" /><kbd>/</kbd></label>
+        <button id="tb-avatar" class="avatar sm" type="button" title="Conta" aria-label="Conta"><img alt="" hidden /><b>?</b></button>
+      </header>
+      <section id="chero" class="chero" hidden>
+        <img id="chero-img" class="chero-img" alt="" referrerpolicy="no-referrer" />
+        <div class="chero-body">
+          <small id="chero-kicker" class="kicker">CONTINUAR JOGANDO</small>
+          <h3 id="chero-title">Jogo</h3>
+          <p id="chero-meta"></p>
+          <div class="chero-actions">
+            <button id="chero-start" class="btn-start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Jogar<kbd>ENTER</kbd></button>
+            <button id="chero-details" class="btn-glass" type="button">Minha biblioteca</button>
+            <span id="chero-chip" class="chip-stat"><i></i><span></span></span>
+          </div>
+        </div>
+      </section>
+        <button id="hero" class="hero" type="button">
+          <svg class="hero-ico" viewBox="0 0 64 40" aria-hidden="true"><path d="M17 4h30c6 0 10 4 12 12l3 14c1 5-2 9-7 9-3 0-5-1-7-4l-3-4H19l-3 4c-2 3-4 4-7 4-5 0-8-4-7-9l3-14C6 8 10 4 17 4z" fill="#e9ebef" opacity=".92"/><path d="M19 13v10M14 18h10" stroke="#0f1625" stroke-width="3" stroke-linecap="round"/><circle cx="43" cy="14" r="2.4" fill="#0f1625"/><circle cx="49" cy="19" r="2.4" fill="#0f1625"/><circle cx="43" cy="24" r="2.4" fill="#0f1625"/><circle cx="37" cy="19" r="2.4" fill="#0f1625"/></svg>
+          <span class="hero-txt"><b>Jogue sem limites</b><span>Explore novos mundos<br />com o SKYPRO</span><span class="more">Ver mais <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          <img class="pad" src="controller.webp" alt="" />
+        </button>
+      <h2 class="sec" id="sec-recent">Jogar de novo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
+      <div id="recent" class="recent"></div>
+      <h2 class="sec" id="sec-discover">Descobertas para você <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
+      <div class="discover">
+        <button id="tile-cloud" class="tile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.2a4.2 4.2 0 0 1-.6-8.3A6.2 6.2 0 0 1 18.2 9.6a4.3 4.3 0 0 1-.4 8.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b>Cloud Gaming</b><span>Jogue na nuvem</span></button>
+        <button id="tile-deals" class="tile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5l4.6 4L12 5l4.4 7.5 4.6-4L19 19H5z" fill="currentColor"/></svg><b>Ofertas</b><span>Economize agora</span></button>
+        <button id="tile-hot" class="tile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg><b>Em alta</b><span>Os mais jogados</span></button>
+      </div>
+    </main>
+
+    <main id="page-grid" class="page gridpage" hidden>
+      <div class="gridbar">
+        <h2 id="grid-title">Loja</h2>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Buscar jogos…" autocomplete="off" /><kbd>/</kbd></label>
+        <div id="chips" class="chips" role="group" aria-label="Filtro">
+          <button type="button" class="chip on" data-f="all">Todos</button>
+          <button type="button" class="chip" data-f="paid">Pagos</button>
+          <button type="button" class="chip" data-f="free">Grátis</button>
+          <button type="button" class="chip" data-f="cloud">Na nuvem</button>
+        </div>
+      </div>
+      <div id="store-scroll" class="store-scroll">
+        <div id="store-sections">
+          <section><h3 class="sh"><i></i><span>Em destaque</span><button type="button" class="more2" data-more="featured">Ver mais <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div id="row-featured" class="hrow"></div></section>
+          <section><h3 class="sh"><i></i><span>Categorias</span><button type="button" class="more2" data-more="cats">Ver mais <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div id="row-cats" class="cats"></div></section>
+          <section><h3 class="sh"><i></i><span>Novidades</span><button type="button" class="more2" data-more="news">Ver mais <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div id="row-news" class="hrow"></div></section>
+        </div>
+        <div id="results" hidden>
+          <h3 class="sh"><button type="button" id="results-back" class="back" aria-label="Voltar">‹</button><span id="results-title"></span></h3>
+          <p id="library-status" class="muted"></p>
+          <div id="cat-list" class="catgrid" hidden></div>
+          <div id="grid" class="grid"></div>
+          <button type="button" id="grid-more" class="gmore" hidden>Mostrar mais</button>
+        </div>
+      </div>
+    </main>
+    <main id="page-account" class="page account" hidden>
+      <header class="topbar"><h2 class="tb-title">Conta</h2></header>
+      <div class="acc-wrap">
+        <section id="acc-in" class="acc-card" hidden>
+          <div class="acc-id">
+            <button id="acc-avatar" class="avatar lg" type="button" title="Trocar foto" aria-label="Trocar foto de perfil"><img alt="" hidden /><b>?</b><span class="av-edit">Trocar foto</span></button>
+            <div class="acc-who">
+              <input id="acc-nick" class="acc-nick" maxlength="24" placeholder="Seu nome" aria-label="Seu nome" autocomplete="off" />
+              <p id="acc-email" class="muted"></p>
+              <span class="badge-on"><i></i>Conectado à NVIDIA</span>
+            </div>
+          </div>
+          <div class="acc-sub">Cor do avatar</div>
+          <div id="acc-colors" class="acc-colors" role="group" aria-label="Cor do avatar"></div>
+          <div class="acc-actions">
+            <button id="acc-photo" class="btn-glass" type="button">Escolher foto…</button>
+            <button id="acc-photo-rm" class="btn-glass" type="button" hidden>Remover foto</button>
+            <button id="acc-games" class="btn-glass" type="button">Contas de jogos</button>
+            <button id="acc-logout" class="btn-danger" type="button">Sair da conta</button>
+          </div>
+          <input id="acc-file" type="file" accept="image/*" hidden />
+        </section>
+        <section id="acc-out" class="acc-card acc-login">
+          <img class="logo-img" src="skypro.png" alt="" />
+          <h3>Entre na sua conta NVIDIA</h3>
+          <p class="muted">Para ver a sua biblioteca e jogar. A Loja é livre para todos.</p>
+          <button id="btn-login" class="primary big">Entrar com a NVIDIA</button>
+          <button id="btn-signup" class="ghost">Sou novo: criar conta e ativar plano grátis</button>
+          <div id="challenge" class="card wait" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <p><b>Aguardando você confirmar no navegador…</b></p>
+            <p class="muted small">Faça login e clique em confirmar. Depois volte para o app: ele entra sozinho.</p>
+            <button id="btn-open-login" class="primary">Abrir página de login</button>
+            <p class="muted small">Sem navegador neste aparelho? Escaneie com o celular, ou abra este endereço em outro aparelho e digite o código:</p>
+            <p id="verify-uri" class="uri"></p>
+            <img id="qr" alt="QR code de login" width="180" height="180" />
+            <p id="user-code" class="code"></p>
+            <div class="row">
+              <button id="btn-copy-code">Copiar código</button>
+              <button id="btn-cancel-login">Cancelar</button>
+            </div>
+          </div>
+          <p class="muted small foot">Seu login fica guardado só neste aparelho, em armazenamento seguro.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="hintbar">
+      <span class="kh"><kbd>/</kbd> Buscar</span><span class="kh"><kbd>Ctrl K</kbd> Loja</span><span class="kh"><kbd>Enter</kbd> Jogar</span><span class="kh"><kbd>F11</kbd> Tela cheia</span><span class="kh"><kbd>F1</kbd> Menu</span><span class="kh"><kbd>Esc</kbd> Voltar</span>
+      <i class="sp"></i>
+      <span class="tag"><i></i>GeForce NOW<b>|</b>Tema SKYPRO</span>
+      <div class="status">
+        <button id="st-menu" class="st-menu" type="button" aria-label="Abrir menu rápido" title="Menu rápido (F1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
+        <svg id="st-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.3a10.5 10.5 0 0 1 14 0M8.2 15.7a6 6 0 0 1 7.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg>
+        <svg id="st-bt" class="dim" viewBox="0 0 24 24"><path d="M7 7.5l10 9-5 4.5V3l5 4.5-10 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="batt"><i id="st-bar"><b id="st-fill"></b></i><span id="st-pct"></span></span>
+        <span class="vsep"></span>
+        <span id="st-clock">--:--</span>
+      </div>
+    </footer>
+  </section>
+
+  <section id="view-launch" class="view launch" hidden>
+    <img class="lc-bg" id="lc-bg" alt="" referrerpolicy="no-referrer" />
+    <div class="lc-shade"></div>
+    <div class="lc-body">
+      <div class="lc-cover" id="lc-cover"><img id="lc-img" alt="" referrerpolicy="no-referrer" /><b id="lc-initial"></b></div>
+      <div class="lc-info">
+        <small class="lc-kicker">SKYPRO · GeForce NOW</small>
+        <h1 id="lc-game">Jogo</h1>
+        <p id="launch-title" class="lc-status">Preparando…</p>
+        <div class="lc-bar" aria-hidden="true"><i></i></div>
+        <p id="launch-detail" class="lc-detail"></p>
+        <button id="btn-cancel-launch" class="lc-cancel">Cancelar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-stream" class="view" hidden>
+    <video id="video" autoplay playsinline></video>
+    <div id="touch-surface" class="touch-surface"></div>
+    <div id="vpad-root" class="vpad-root"></div>
+    <div id="hint" class="hint">Clique no vídeo para capturar o mouse</div>
+    <pre id="stats" class="stats" hidden></pre>
+    <div id="kb-root" class="kb-root"></div>
+    <button id="btn-menu" class="menu-btn" aria-label="Menu">☰</button>
+    <button id="btn-kb" class="menu-btn kb-btn" aria-label="Teclado">⌨</button>
+    <div id="menu" class="sheet" hidden>
+      <label class="opt"><span>Esticar vídeo (sem bordas pretas)</span><span class="sw"><input id="opt-stretch" type="checkbox" /><i></i></span></label>
+      <label class="opt"><span>Gamepad virtual</span><span class="sw"><input id="opt-pad" type="checkbox" /><i></i></span></label>
+      <label class="opt"><span>Toque como mouse</span><span class="sw"><input id="opt-trackpad" type="checkbox" /><i></i></span></label>
+      <label class="opt"><span>Sensibilidade</span><input id="opt-sens" type="range" min="0.5" max="4" step="0.1" /></label>
+      <label class="opt"><span>Opacidade dos botões</span><input id="opt-opacity" type="range" min="0.2" max="1" step="0.05" /></label>
+      <label class="opt"><span>Modo gelatina</span><span class="sw"><input id="opt-jelly" type="checkbox" /><i></i></span></label>
+      <div class="row"><button id="opt-stats">Estatísticas</button><button id="btn-menu-bg">Minimizar jogo</button><button id="btn-menu-exit">Encerrar sessão</button></div>
+    </div>
+    <div id="confirm" class="modal" hidden>
+      <div class="card"><p>Encerrar a sessão de jogo?</p>
+        <div class="row"><button id="btn-exit-yes" class="primary">Encerrar</button><button id="btn-exit-no">Continuar</button></div></div>
+    </div>
+  </section>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form" class="sd">
+      <header class="sd-head"><img class="sd-logo" src="skypro.png" alt="" /><i class="sep"></i><div><h3>Configurações</h3><span>Ajustes do aplicativo</span></div></header>
+      <div class="sd-body">
+        <nav class="sd-tabs" role="tablist"><button type="button" class="stab on" data-tab="stream" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Stream</span></button><button type="button" class="stab" data-tab="video" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Vídeo</span></button><button type="button" class="stab" data-tab="control" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10c2.4 0 3.6 1.6 4.2 4.6l.6 3.4c.3 2-.7 3.4-2.4 3.4-1 0-1.800-.5-2.500-1.500L16 15.500H8l-.9 1.400c-.7 1-1.500 1.500-2.500 1.500-1.700 0-2.700-1.400-2.400-3.400l.6-3.400C3.400 8.600 4.600 7 7 7z" fill="currentColor"/><path d="M8.500 10v3M7 11.500h3" stroke="#0c121e" stroke-width="1.4" stroke-linecap="round"/><circle cx="15.500" cy="10.800" r="1" fill="#0c121e"/><circle cx="17.500" cy="12.500" r="1" fill="#0c121e"/></svg><span>Controle</span></button><button type="button" class="stab" data-tab="look" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.500 0 2-1 1.500-2-.5-1 0-2.200 1.200-2.200H17a4 4 0 0 0 4-4C21 6.500 17 3 12 3z" fill="currentColor"/><circle cx="7.500" cy="11" r="1.300" fill="#0c121e"/><circle cx="10.500" cy="7.200" r="1.300" fill="#0c121e"/><circle cx="15" cy="7.500" r="1.300" fill="#0c121e"/></svg><span>Aparência</span></button><button type="button" class="stab" data-tab="about" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.600" r="1.200" fill="currentColor"/></svg><span>Sobre</span></button></nav>
+        <div class="sd-panes"><div class="spane" data-pane="stream"><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="stx"><b>Resolução</b><span>Defina a qualidade da imagem</span></div><div class="sctl"><select name="resolution"><option>1280x720</option><option>1920x1080</option><option>2560x1440</option><option>3840x2160</option></select></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 17l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="stx"><b>FPS</b><span>Taxa de quadros</span></div><div class="sctl"><select name="fps"><option>30</option><option>60</option><option>90</option><option>120</option></select></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-5M10 20V10M15 20V6M20 20V3" stroke="currentColor" stroke-width="3.2" stroke-linecap="butt" transform="translate(-1.500 .5) scale(.9)"/></svg></span><div class="stx"><b>Bitrate máx. (kbps)</b><span>Qualidade da transmissão</span></div><div class="sctl"><select name="maxBitrateKbps" id="set-bitrate"></select></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="stx"><b>Codec</b><span>Compressão de vídeo</span></div><div class="sctl"><select name="codec"><option>H264</option><option>H265</option></select></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12.500l9 5 9-5M3 16.500l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" opacity=".8"/></svg></span><div class="stx"><b>Layout do teclado</b><span>Idioma do teclado</span></div><div class="sctl"><select name="keyboardLayout"><option>en-US</option><option>pt-BR</option><option>pt-PT</option><option>es-ES</option><option>de-DE</option><option>fr-FR</option><option>it-IT</option><option>en-GB</option></select></div></div></div><div class="spane" data-pane="video" hidden><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="stx"><b>Esticar vídeo</b><span>Preenche a tela, sem bordas pretas</span></div><div class="sctl"><label class="sw"><input id="set-stretch" type="checkbox" /><i></i></label></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.500 10.900V16h7v-2.100A6 6 0 0 0 12 3zM9.500 19h5M10 21.500h4" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg></span><div class="stx"><b>Dicas na tela</b><span>Mostrar os gestos ao iniciar o jogo</span></div><div class="sctl"><label class="sw"><input id="set-hints" type="checkbox" /><i></i></label></div></div></div><div class="spane" data-pane="control" hidden><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10c2.4 0 3.6 1.6 4.2 4.6l.6 3.4c.3 2-.7 3.4-2.4 3.4-1 0-1.800-.5-2.500-1.500L16 15.500H8l-.9 1.400c-.7 1-1.500 1.500-2.500 1.500-1.700 0-2.700-1.400-2.400-3.400l.6-3.400C3.400 8.600 4.600 7 7 7z" fill="currentColor"/><path d="M8.500 10v3M7 11.500h3" stroke="#0c121e" stroke-width="1.4" stroke-linecap="round"/><circle cx="15.500" cy="10.800" r="1" fill="#0c121e"/><circle cx="17.500" cy="12.500" r="1" fill="#0c121e"/></svg></span><div class="stx"><b>Gamepad virtual</b><span>Botões e analógicos na tela</span></div><div class="sctl"><label class="sw"><input id="set-pad" type="checkbox" /><i></i></label></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a1.800 1.800 0 0 1 3.600 0v5l4 .8c1.400.3 2.400 1.600 2.200 3L18 19c-.2 1-1 1.700-2 1.700H11c-.7 0-1.300-.3-1.700-.9L5.500 14.500c-.6-.8 0-2 1-2 .5 0 .9.200 1.200.6L9 14" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="stx"><b>Toque como mouse</b><span>Trackpad e cliques por gestos</span></div><div class="sctl"><label class="sw"><input id="set-trackpad" type="checkbox" /><i></i></label></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M4 12l3-3M4 12l3 3M20 12l-3-3M20 12l-3 3" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="stx"><b>Sensibilidade</b><span>Velocidade do mouse por toque</span></div><div class="sctl"><input id="set-sens" type="range" min="0.5" max="4" step="0.1" /></div></div></div><div class="spane" data-pane="look" hidden><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="currentColor"/></svg></span><div class="stx"><b>Animações de navegação</b><span>Transições suaves entre telas, abas e menus</span></div><div class="sctl"><label class="sw"><input id="set-anim" type="checkbox" /><i></i></label></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c3.6 0 6.6 2.3 7.100 5.900.2 1.500-.2 2.400-.5 3.200-.4 1-.2 2 .6 2.900 1 1.200.2 3.100-1.400 3.100H6.200c-1.600 0-2.400-1.900-1.400-3.100.8-.9 1-1.900.6-2.900-.3-.8-.7-1.700-.5-3.200C5.400 6.300 8.400 4 12 4z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M9 9.500c.6-.8 1.500-1.300 2.500-1.400" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" fill="none"/><circle cx="9.500" cy="14" r="1" fill="currentColor"/><circle cx="14.500" cy="14" r="1" fill="currentColor"/></svg></span><div class="stx"><b>Modo gelatina</b><span>Menus elásticos: quicam, esticam e balançam</span></div><div class="sctl"><label class="sw"><input id="set-jelly" type="checkbox" /><i></i></label></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.800"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span><div class="stx"><b>Opacidade dos botões</b><span>Transparência do gamepad virtual</span></div><div class="sctl"><input id="set-opacity" type="range" min="0.2" max="1" step="0.05" /></div></div></div><div class="spane" data-pane="about" hidden><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10c2.4 0 3.6 1.6 4.2 4.6l.6 3.4c.3 2-.7 3.4-2.4 3.4-1 0-1.8-.5-2.5-1.5L16 15.5H8l-.9 1.4c-.7 1-1.5 1.5-2.5 1.5-1.7 0-2.7-1.4-2.4-3.4l.6-3.4C3.4 8.6 4.6 7 7 7z" fill="currentColor"/></svg></span><div class="stx"><b>Jogar por ID do app</b><span>Número do jogo no GeForce NOW</span></div><div class="sctl idctl"><input id="manual-id" inputmode="numeric" pattern="\d{1,12}" placeholder="ID do app" /><button type="button" id="manual-go" class="mini">Jogar</button></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.600" r="1.200" fill="currentColor"/></svg></span><div class="stx"><b>SKYPRO</b><span>Cliente não oficial para GeForce NOW</span></div><div class="sctl"><span class="ver">v1.0</span></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg></span><div class="stx"><b>Contas de jogos</b><span>Steam, Epic, Ubisoft e outras</span></div><div class="sctl"><button type="button" id="btn-accounts" class="mini">Gerenciar</button></div></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="stx"><b>Sair da conta</b><span>Remove o login deste aparelho</span></div><div class="sctl"><button type="button" id="btn-logout" class="mini danger">Sair</button></div></div></div></div>
+      </div>
+      <footer class="sd-foot">
+        <button type="button" id="set-reset" class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Restaurar padrão</span></button>
+        <span class="sp"></span>
+        <button value="cancel" formnovalidate class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg><span>Cancelar</span></button>
+        <button value="ok" class="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Salvar</span></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="accounts">
+    <div class="card acc-card">
+      <h3>Contas de jogos</h3>
+      <p class="muted small">Vincule suas lojas para jogar os jogos que você já tem. A NVIDIA faz a sincronização; depois eles aparecem em <b>Minha biblioteca</b>.</p>
+      <div id="acc-list" class="acc-list"></div>
+      <div class="row"><button id="acc-refresh" type="button">Atualizar</button><button id="acc-close" type="button">Fechar</button></div>
+    </div>
+  </dialog>
+
+  <div id="qm" class="qm" role="dialog" aria-label="Menu rápido" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

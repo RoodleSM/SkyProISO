@@ -1,0 +1,27 @@
+node_modules/
+dist/
+dist-test/
+*.log
+.DS_Store
+
+www-desktop/
+release/
+
+# ISO (gerada pelo live-build)
+iso/chroot/
+iso/binary/
+iso/cache/
+iso/.build/
+iso/local/
+iso/*.iso
+iso/*.iso.sha256
+iso/*.contents
+iso/*.files
+iso/*.packages
+iso/live-image-*
+iso/config/binary
+iso/config/bootstrap
+iso/config/chroot
+iso/config/common
+iso/config/source
+iso/config/packages.chroot/*.deb

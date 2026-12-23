@@ -1,0 +1,24 @@
+---
+componentName: skyos
+welcomeStyleCalamares: true
+strings:
+  productName: SkyOS
+  shortProductName: SkyOS
+  version: 1.0
+  shortVersion: 1.0
+  versionedName: SkyOS 1.0
+  shortVersionedName: SkyOS 1.0
+  bootloaderEntryName: SkyOS
+  productUrl: https://github.com/RoodleSM/SkyDesktop
+  supportUrl: https://github.com/RoodleSM/SkyDesktop/issues
+  releaseNotesUrl: https://github.com/RoodleSM/SkyDesktop
+images:
+  productLogo: "logo.png"
+  productIcon: "logo.png"
+  productWelcome: "welcome.png"
+slideshow: "show.qml"
+style:
+  sidebarBackground: "#080c13"
+  sidebarText: "#dfe2e9"
+  sidebarTextSelect: "#ffffff"
+  sidebarTextHighlight: "#2a4478"
