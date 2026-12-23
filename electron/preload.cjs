@@ -13,7 +13,7 @@ contextBridge.exposeInMainWorld("gfnDesktop", {
   audioStatus: call("audioStatus"), audioVolume: call("audioVolume"), audioMute: call("audioMute"), audioOutput: call("audioOutput"), spotifyInstall: call("spotifyInstall"),
   appsState: call("appsState"), appsHome: call("appsHome"), mediaStatus: call("mediaStatus"), mediaControl: call("mediaControl"),
   btStatus: call("btStatus"), btPower: call("btPower"), btScan: call("btScan"), btConnect: call("btConnect"), btDisconnect: call("btDisconnect"), btRemove: call("btRemove"), btPair: call("btPair"),
-  appsAvailable: call("appsAvailable"), launchApp: call("launchApp"),
+  appsAvailable: call("appsAvailable"), homeInfo: call("homeInfo"), steamPrices: call("steamPrices"), launchApp: call("launchApp"),
   setImmersive: call("setImmersive"), toggleFullscreen: call("toggleFullscreen"), exit: call("exit"),
   on(event, cb) {
     if (!listeners.has(event)) listeners.set(event, new Set());

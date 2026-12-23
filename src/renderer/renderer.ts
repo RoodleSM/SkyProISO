@@ -15,6 +15,7 @@ import { openSignupGuide } from "./signup.js";
 import { coverFallbacks, coverInitials, coverHue } from "../core/catalog.js";
 import { parseNowPlaying, type NowPlaying } from "../core/media.js";
 import { createQuickMenu, qmEl, QM_ICONS, type QmContent, type QmItem, type QmPanel } from "./quickmenu.js";
+import { createHome, spatialNav } from "./home.js";
 import { isGuidePressed, type PadLike } from "./gamepad.js";
 
 const api: MobileApi = window.gfn;
@@ -388,6 +389,7 @@ function setPage(p: Page) {
     $(NAV[k]).setAttribute("aria-selected", String(k === p));
   }
   $("page-home").hidden = p !== "home";
+  document.body.classList.toggle("newhome", p === "home");
   $("page-grid").hidden = p !== "lib" && p !== "store";
   $("page-account").hidden = p !== "acc";
   const forward = ORDER[p] > ORDER[prev];
@@ -478,6 +480,7 @@ function homeItems(library: Game[]): { items: Game[]; played: number } {
   return { items, played: Math.min(played.length, items.length) };
 }
 async function renderHome() {
+  document.body.classList.add("newhome"); newHome.render();
   const seq = ++homeSeq;
   const box = $("recent");
   if (!signedIn) {
@@ -1155,6 +1158,15 @@ setInterval(() => {
 }, 100);
 
 // ---------- início ----------
+const newHome = createHome({
+  signedIn: () => signedIn,
+  library: async () => { if (!mineCache) { mineCache = await api.library.list(); mineAt = Date.now(); } return mineCache; },
+  store: async () => featured((storeAll ??= await api.catalog.list(""))),
+  recents: loadRecents, play: (g) => void play(g.id, g.title, g.imageUrl, g.altId), page: setPage, menu: () => qm.toggle(),
+  avatar: () => ({ src: signedIn ? avatarSrc() : undefined, name: signedIn ? displayName() : "?" }),
+  remote: () => remoteInfo?.title,
+});
+spatialNav(() => setPage("home"));
 const bootAt = performance.now();
 (async () => {
   try {

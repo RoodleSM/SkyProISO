@@ -231,6 +231,32 @@ handle("gfn:appsAvailable", async () => {
   const [browser, installer] = await Promise.all([has(SYS_APPS.browser.bin), has(SYS_APPS.installer.bin)]);
   return { browser, installer };
 });
+// Tela inicial: só os apps realmente instalados e o espaço real do disco.
+handle("gfn:homeInfo", async () => {
+  const apps = [];
+  if (process.platform === "linux" && KIOSK) {
+    if (await hasBin("skyos-browser")) apps.push("browser", "discord");
+    if (await spotifyCmd()) apps.push("spotify");
+    if (await hasBin("obs")) apps.push("obs");
+    if (await hasBin("skyos-installer")) apps.push("installer");
+  }
+  let disk;
+  try {
+    const fs = require("fs"), s = fs.statfsSync(app.getPath("home"));
+    disk = { total: s.blocks * s.bsize, free: s.bavail * s.bsize, live: fs.existsSync("/run/live") };
+  } catch { /* sem informação */ }
+  return { apps, disk };
+});
+// Preços reais da loja Steam (BRL); só IDs numéricos.
+handle("gfn:steamPrices", async (o) => {
+  const ids = (Array.isArray(o.ids) ? o.ids : []).filter((i) => /^\d{1,10}$/.test(i)).slice(0, 12);
+  const out = {};
+  if (!ids.length) return out;
+  const r = await fetch(`https://store.steampowered.com/api/appdetails?appids=${ids.join(",")}&filters=price_overview&cc=br`, { signal: AbortSignal.timeout(8000) });
+  const j = await r.json();
+  for (const id of ids) { const p = j?.[id]?.data?.price_overview?.final_formatted; if (p) out[id] = p; }
+  return out;
+});
 handle("gfn:appsState", () => ({ browser: alive("browser"), spotify: alive("spotify"), installer: alive("installer"), obs: alive("obs") }));
 handle("gfn:appsHome", () => goWs(1).then((ok) => ({ ok })));
 

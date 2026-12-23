@@ -15,7 +15,7 @@ await build({
   define: { global: "globalThis" },
   logLevel: "info",
 });
-for (const f of ["styles.css", "desktop.css", "controller.webp", "skypro.png"]) cpSync(`src/renderer/${f}`, `www-desktop/${f}`);
+for (const f of ["styles.css", "desktop.css", "controller.webp", "skypro.png", "moon.webp"]) cpSync(`src/renderer/${f}`, `www-desktop/${f}`);
 // O HTML é o mesmo do celular; só os textos mudam.
 const html = readFileSync("src/renderer/index.html", "utf8")
   .replace("Seus jogos da nuvem, no celular.", "Seus jogos da nuvem, no PC.")

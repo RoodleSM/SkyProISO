@@ -466,3 +466,50 @@ dialog.wifi.busy .wf-card { cursor: progress; } .wf-card button:disabled, .wf-ca
 
 /* Guia "criar conta" */
 .su-steps { margin: 0 0 8px 20px; padding: 0; display: grid; gap: 9px; line-height: 1.4; }
+
+/* ---------- tela inicial nova: palco 1672x941 escalado para qualquer resolução ---------- */
+#nh{display:none}
+body.newhome #nh{display:block;position:fixed;inset:0;z-index:30;background:#030408 url("moon.webp") center/cover;color:#fff;overflow:hidden}
+#nh-stage{position:absolute;left:50%;top:50%;width:1672px;height:941px;transform:translate(-50%,-50%) scale(var(--s,1))}
+#nh button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#nh-stage>*,#nh-stage .g>*{position:absolute}
+.nh-tab{top:32px;left:76px;font-size:30px!important;color:#9a9ca6!important}.nh-tab#nh-t-media{left:220px}.nh-tab.on{color:#fff!important;font-weight:700!important}
+.nh-tab.on::after{content:"";display:block;width:28px;height:3px;background:#fff;margin:2px auto 0}
+.nh-ic{top:35px;left:1264px;width:34px;height:34px}.nh-ic#nh-cfg{left:1351px}.nh-ic svg,#nh .small svg{width:100%;height:100%}
+#nh-user{top:31px;left:1437px;width:43px;height:43px;border-radius:50%;overflow:hidden;background:#213152!important}#nh-user img{width:100%;height:100%}
+#nh-clock{top:35px;right:53px;font-size:30px}
+#nh-stage #nh-top{position:static}
+#nh-top{display:contents}
+#nh-top>*{position:absolute;top:0}
+#nh-self{top:100px!important;left:68px;width:142px;height:138px}
+#nh-games{top:100px!important;left:224px;width:750px;height:138px;display:flex;gap:11px;align-items:center;overflow-x:auto;scrollbar-width:none}
+#nh-all{left:980px;top:112px!important}#nh-pad{left:1080px;top:112px!important}
+.nh-tile{position:relative;flex:none;width:115px;height:116px;border-radius:14px!important;overflow:hidden;background:#0c0e17!important}
+#nh .small{width:95px;height:95px;padding:26px}#nh-self{border-radius:18px!important}#nh-self img{width:100%;height:100%;object-fit:cover}
+.nh-tile>img,.nh-card>img:not([src="skypro.png"]){width:100%;height:100%;object-fit:cover}.nh-name{font-size:14px;padding:6px;display:block}
+#nh button:focus-visible,#nh button:hover{outline:2px solid #fff;box-shadow:0 0 24px #9db8ffaa}
+.nh-enter{align-self:center;font-size:18px!important;padding:12px 20px!important;border-radius:14px;background:#141826!important;white-space:nowrap}
+.nh-badge{top:349px;left:75px;padding:7px 19px;border-radius:30px;border:1px solid #ffffff33;background:#141622;font-size:16px}
+#nh h1{top:398px;left:75px;margin:0;font-size:56px;white-space:nowrap}
+.nh-lead{top:475px;left:75px;margin:0;font-size:23px;line-height:32px;color:#d5d6de}
+#nh .nh-play,.nh-game .nh-play{width:250px;height:58px;border-radius:30px;background:#fff;color:#000;font-weight:700;font-size:23px;border:0}#nh-now{top:564px;left:75px}
+#nh-dots{top:564px;left:342px;width:58px;height:58px;border-radius:50%;background:#171a26!important}
+#nh h3{top:667px;left:65px;margin:0;font-size:23px}
+#nh-stage #nh-bottom{top:716px;left:62px;display:flex;gap:11px}#nh-store{display:flex;gap:11px;min-width:878px}
+.nh-card{position:relative;width:289px;height:170px;border-radius:14px!important;overflow:hidden;background:#0b0d17!important;border:1px solid #ffffff1f!important}
+.nh-tag{position:absolute;left:12px;bottom:10px;background:#000c;padding:4px 10px;border-radius:8px;font-size:18px}
+#nh-more{width:276px;display:flex;align-items:center;justify-content:center;gap:18px;font-size:20px!important}#nh-more img{width:80px;height:80px;border-radius:12px}
+#nh aside{left:1270px;bottom:45px;width:352px;display:flex;flex-direction:column;gap:9px}
+.nh-panel{display:flex;flex-direction:column;justify-content:center;gap:4px;height:77px;padding:0 48px!important;text-align:left;border-radius:14px!important;background:#0b0d18e8!important;border:1px solid #ffffff1a!important;font-size:17px}
+.nh-panel small{font-size:14px;color:#c4c6d0}.nh-track{height:8px;border-radius:8px;background:#222638}.nh-track i{display:block;height:100%;border-radius:8px;background:#0a84ff}
+#nh-notes{position:absolute;bottom:100%;left:0;right:0;margin:0 0 8px;padding:14px;border-radius:14px;background:#0b0d18;white-space:pre-wrap;font:15px inherit}
+#nh-apps{display:none;top:140px;left:68px;width:1180px;flex-wrap:wrap;gap:16px}.media #nh-apps{display:flex}
+.media .g,.media #nh-top>*{display:none!important}
+.nh-app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:22px!important}.nh-app i{font-size:48px;font-style:normal}
+.nh-msg{color:#c4c6d0;font-size:18px;align-self:center}
+.nh-game{width:min(560px,92vw);border:1px solid #ffffff33;border-radius:18px;background:#0b0d18;color:#fff;padding:20px}.nh-game::backdrop{background:#000c}
+.nh-gart{aspect-ratio:460/215;border-radius:12px;overflow:hidden}.nh-gart img{width:100%}.nh-price{font-size:22px;font-weight:700}
+.nh-grow{display:flex;gap:12px}.nh-grow button{cursor:pointer}.nh-grow .nh-pill{border-radius:30px;padding:0 28px;background:#171a26;color:#fff;border:0}
+.nh-game button:focus-visible{outline:3px solid #7aa2ff}
+.nh-badge,.nh-lead{white-space:nowrap}
+#nh-self{border:2px solid #fff!important;box-shadow:0 0 22px #9db8ff88}
